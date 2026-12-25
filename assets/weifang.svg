@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 48" width="136" height="48" fill="#b93426">
+  <defs>
+    <g id="kite" transform="scale(.857) rotate(45)">
+      <circle r="13" fill="#fcf7ea"/><!-- page colour, so the string stops at the disc -->
+      <path d="M0-24V-11M0 11V24" stroke="#b93426" stroke-width="1.35"/>
+      <path d="M0-23Q-3.5-26 0-31Q3.5-26 0-23M0 23Q-3.5 26 0 31Q3.5 26 0 23"/>
+      <path fill-rule="evenodd" transform="rotate(90)" d="M-11.5 0a11.5 11.5 0 1 0 23 0a11.5 11.5 0 1 0-23 0ZM-8-6A10 10 0 0 1 8-6Q7-3 3.4-3.8Q0 1-3.4-3.8Q-7-3-8-6ZM-7 7.141A10 10 0 0 0 7 7.141Q0 2-7 7.141Z"/>
+    </g>
+  </defs>
+  <use href="#kite" x="22" y="24"/><use href="#kite" x="68" y="24"/><use href="#kite" x="114" y="24"/>
+</svg>

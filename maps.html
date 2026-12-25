@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map room, Guoyu Hu</title>
+<meta name="description" content="A gallery of old maps from public online collections, gathered by Guoyu Hu.">
+<meta name="theme-color" content="#fcf7ea">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Vollkorn:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#gallery">Skip to maps</a>
+
+<header>
+  <nav class="wrap map-nav" aria-label="Main">
+    <a href="index.html">Guoyu Hu</a>
+    <ul>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#research">Research</a></li>
+      <li><a href="index.html#papers">Papers</a></li>
+      <li><a href="index.html#interests">Interests</a></li>
+    </ul>
+  </nav>
+  <div class="wrap map-title">
+    <svg class="rose" viewBox="-100 -100 200 200" aria-hidden="true">
+      <defs><path id="pt" d="M0-94L13-18L0 0L-13-18Z"/><path id="half" d="M0-94L13-18L0 0Z"/></defs>
+      <circle r="66" fill="none" stroke="#211f1a" stroke-width="1.5"/><circle r="60" fill="none" stroke="#211f1a"/>
+      <g fill="#8a2516" stroke="#211f1a"><use href="#pt" transform="rotate(45)scale(.74)"/><use href="#pt" transform="rotate(135)scale(.74)"/><use href="#pt" transform="rotate(225)scale(.74)"/><use href="#pt" transform="rotate(315)scale(.74)"/></g>
+      <g fill="#fcf7ea" stroke="#211f1a"><use href="#pt"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(270)"/></g>
+      <g fill="#211f1a"><use href="#half"/><use href="#half" transform="rotate(90)"/><use href="#half" transform="rotate(180)"/><use href="#half" transform="rotate(270)"/></g>
+    </svg>
+    <div>
+      <h1>Map room</h1>
+      <p>Old maps from public online collections. Open any plate for a closer look and a link to its source.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="filters" id="filters" hidden>
+    <div class="toggles" id="toggles"></div>
+    <div class="period" id="period" role="group" aria-label="Period">
+      <span>Period</span>
+      <output id="from-year" for="from"></output>
+      <div class="slider" id="slider">
+        <input type="range" id="from" aria-label="Earliest year">
+        <input type="range" id="to" aria-label="Latest year">
+      </div>
+      <output id="to-year" for="to"></output>
+    </div>
+  </div>
+  <p class="count"><span id="count" role="status"></span> <button type="button" id="clear" hidden>Show all</button></p>
+  <div class="gallery" id="gallery"></div>
+  <noscript><p>The gallery needs JavaScript to show the maps.</p></noscript>
+</main>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <img id="viewer-image" alt="">
+  <div class="viewer-text">
+    <div>
+      <h2 id="viewer-title"></h2>
+      <p id="viewer-maker"></p>
+      <p id="viewer-note"></p>
+      <p><a id="viewer-source">View the source and full-size scan</a></p>
+    </div>
+    <button type="button" id="viewer-close">Close</button>
+  </div>
+</dialog>
+
+<footer class="wrap foot"><a href="index.html">Back to the home page</a></footer>
+
+<script src="data/maps.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const viewer = $("viewer");
+
+function open(map) {
+  $("viewer-image").src = map.large || map.image;
+  $("viewer-image").alt = map.title + ", " + map.year;
+  $("viewer-title").textContent = map.title;
+  $("viewer-maker").textContent = map.maker + ", " + map.year;
+  $("viewer-note").textContent = map.note || "";
+  $("viewer-note").hidden = !map.note;
+  $("viewer-source").href = map.source;
+  viewer.showModal();
+}
+
+const plates = new Map();
+for (const map of window.MAPS) {
+  const plate = document.createElement("figure");
+  plate.className = "plate";
+  plate.style.setProperty("--ratio", (map.width / map.height).toFixed(3));
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "neatline";
+  button.addEventListener("click", () => open(map));
+
+  const image = document.createElement("img");
+  image.src = map.image;
+  image.alt = "Open " + map.title + ", " + map.year;
+  image.loading = "lazy";
+  button.append(image);
+
+  const caption = document.createElement("figcaption");
+  const title = document.createElement("strong");
+  title.textContent = map.title;
+  caption.append(title, map.maker + ", " + map.year);
+
+  plate.append(button, caption);
+  $("gallery").append(plate);
+  plates.set(map, plate);
+}
+
+/* ---------- Filters ----------
+   Place and Kind open a row of tags. Tags in one group widen the choice
+   (Singapore or Vienna); the two groups and the period narrow it together. */
+const GROUPS = { place: "Place", kind: "Kind" };
+const chosen = {}, options = [], panels = [];
+const asked = new URLSearchParams(location.search);
+const tagsOf = (map, group) => (map.tags && map.tags[group]) || [];
+
+// the slider runs between round years that take in every map
+const yearOf = map => Number((String(map.year).match(/\d{4}/) || [])[0]);
+const years = window.MAPS.map(yearOf).filter(Boolean);
+const FIRST = Math.floor(Math.min(...years) / 50) * 50;
+const LAST = Math.max(Math.ceil(Math.max(...years) / 50) * 50, FIRST + 50);
+const from = $("from"), to = $("to");
+const allYears = () => !years.length || (+from.value === FIRST && +to.value === LAST);
+const inPeriod = map => allYears() || (yearOf(map) >= +from.value && yearOf(map) <= +to.value);
+
+const fits = (map, skip) => inPeriod(map) && Object.keys(GROUPS).every(group =>
+  group === skip || !chosen[group].size || tagsOf(map, group).some(tag => chosen[group].has(tag)));
+
+for (const input of [from, to]) {
+  input.min = FIRST; input.max = LAST; input.step = 10;
+  const year = +asked.get(input.id);
+  input.value = year || (input === from ? FIRST : LAST);
+  input.addEventListener("input", () => {
+    // the two ends may meet but not cross
+    if (+from.value > +to.value) input.value = (input === from ? to : from).value;
+    update();
+  });
+  input.addEventListener("change", save);
+}
+if (+from.value > +to.value) { from.value = FIRST; to.value = LAST; }
+$("period").hidden = !years.length;
+for (const year of new Set(years)) {
+  const mark = document.createElement("i");
+  mark.style.setProperty("--at", (year - FIRST) / (LAST - FIRST));
+  $("slider").prepend(mark);
+}
+
+function show(panel, open) {
+  for (const other of panels) {
+    const isOpen = other === panel && open;
+    other.row.hidden = !isOpen;
+    other.toggle.setAttribute("aria-expanded", isOpen);
+  }
+  if (!open) return;
+  const first = panel.strip.querySelector('[aria-pressed="true"]');
+  panel.strip.scrollLeft = first ? first.offsetLeft - 60 : 0;
+  panel.arrows();
+}
+
+for (const [group, label] of Object.entries(GROUPS)) {
+  // tags on the most maps come first, the rest follow alphabetically
+  const total = tag => window.MAPS.filter(map => tagsOf(map, group).includes(tag)).length;
+  const tags = [...new Set(window.MAPS.flatMap(map => tagsOf(map, group)))]
+    .sort((a, b) => total(b) - total(a) || a.localeCompare(b));
+  chosen[group] = new Set(asked.getAll(group).filter(tag => tags.includes(tag)));
+  if (!tags.length) continue;
+
+  const make = (name, className) => Object.assign(document.createElement(name), { className });
+  const toggle = make("button", "toggle"), row = make("div", "tag-row"), strip = make("div", "strip");
+  const back = make("button", "arrow"), next = make("button", "arrow");
+  toggle.type = back.type = next.type = "button";
+  toggle.setAttribute("aria-controls", row.id = group + "-tags");
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", label);
+  back.textContent = "‹"; back.setAttribute("aria-label", "Slide left");
+  next.textContent = "›"; next.setAttribute("aria-label", "Slide right");
+
+  for (const tag of tags) {
+    const button = make("button", "tag"), number = make("small", "");
+    button.type = "button";
+    button.append(tag, " ", number);
+    button.addEventListener("click", () => {
+      if (!chosen[group].delete(tag)) chosen[group].add(tag);
+      update(); save();
+    });
+    options.push({ group, tag, button, number });
+    strip.append(button);
+  }
+
+  // the arrows appear only when the row is wider than the page
+  const arrows = () => {
+    const room = strip.scrollWidth - strip.clientWidth;
+    row.classList.toggle("slides", room > 1);
+    back.disabled = strip.scrollLeft < 2;
+    next.disabled = strip.scrollLeft > room - 2;
+  };
+  back.addEventListener("click", () => strip.scrollBy({ left: -strip.clientWidth * 0.7, behavior: "smooth" }));
+  next.addEventListener("click", () => strip.scrollBy({ left: strip.clientWidth * 0.7, behavior: "smooth" }));
+  strip.addEventListener("scroll", arrows);
+  addEventListener("resize", arrows);
+
+  const panel = { group, label, toggle, row, strip, arrows };
+  toggle.addEventListener("click", () => show(panel, row.hidden));
+  row.addEventListener("keydown", event => { if (event.key === "Escape") { show(panel, false); toggle.focus(); } });
+  panels.push(panel);
+  row.append(back, strip, next);
+  $("toggles").append(toggle);
+  $("filters").append(row);
+  show(panel, false);
+}
+
+function update() {
+  let shown = 0;
+  for (const [map, plate] of plates) {
+    plate.hidden = !fits(map);
+    if (!plate.hidden) shown++;
+  }
+  for (const { group, tag, button, number } of options) {
+    const pressed = chosen[group].has(tag);
+    const matches = window.MAPS.filter(map => fits(map, group) && tagsOf(map, group).includes(tag)).length;
+    number.textContent = matches;
+    button.setAttribute("aria-pressed", pressed);
+    button.disabled = !matches && !pressed;
+  }
+  for (const { group, label, toggle } of panels) {
+    const tags = [...chosen[group]];
+    toggle.textContent = !tags.length ? label : label + ": " + (tags.length > 2 ? tags.length + " chosen" : tags.join(", "));
+    toggle.classList.toggle("active", tags.length > 0);
+  }
+  const share = input => (input.value - FIRST) / (LAST - FIRST);
+  $("slider").style.setProperty("--from", share(from));
+  $("slider").style.setProperty("--to", share(to));
+  from.style.zIndex = share(from) > 0.5 ? 2 : 1; // keeps both ends reachable when they meet
+  to.style.zIndex = share(from) > 0.5 ? 1 : 2;
+  $("from-year").textContent = from.value;
+  $("to-year").textContent = to.value;
+
+  const filtered = !allYears() || Object.values(chosen).some(tags => tags.size);
+  $("count").textContent = !filtered ? plates.size + " maps"
+    : shown ? "Showing " + shown + " of " + plates.size + " maps" : "No map fits all of these choices.";
+  $("clear").hidden = !filtered;
+}
+
+// keep the choice in the address, so a filtered view can be shared
+function save() {
+  const query = new URLSearchParams();
+  for (const group in chosen) for (const tag of chosen[group]) query.append(group, tag);
+  if (!allYears()) { query.set("from", from.value); query.set("to", to.value); }
+  history.replaceState(null, "", location.pathname + (query.size ? "?" + query : "") + location.hash);
+}
+
+$("clear").addEventListener("click", () => {
+  for (const group in chosen) chosen[group].clear();
+  from.value = FIRST; to.value = LAST;
+  update(); save();
+  (panels[0] ? panels[0].toggle : from).focus();
+});
+$("filters").hidden = false;
+update();
+
+$("viewer-close").addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", event => { if (event.target === viewer) viewer.close(); });
+viewer.addEventListener("close", () => $("viewer-image").removeAttribute("src"));
+</script>
+</body>
+</html>
