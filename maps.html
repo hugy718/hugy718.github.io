@@ -99,6 +99,7 @@ function open(map) {
   $("viewer-note").hidden = !map.note;
   $("viewer-source").href = map.source;
   viewer.showModal();
+  addEventListener("wheel", onWheel, { passive: false, capture: true });
   place();
   if (map.large) swapIn(map.large);
 }
@@ -166,13 +167,17 @@ const spot = event => {
   return [event.clientX - box.left, event.clientY - box.top];
 };
 
-stage.addEventListener("wheel", event => {
+/* While a map is open, the wheel over it zooms it. With Ctrl held that goes for
+   the whole window, so the browser never zooms the page behind instead. */
+function onWheel(event) {
+  const overMap = stage.contains(event.target);
+  if (!viewer.open || (!overMap && !event.ctrlKey)) return;
   event.preventDefault();
-  const lines = event.deltaMode === 1 ? 30 : 1;
-  // a trackpad pinch arrives as small wheel steps with ctrlKey set
-  const step = Math.max(-120, Math.min(120, event.deltaY * lines)) * (event.ctrlKey ? 0.01 : 0.002);
-  zoomTo(zoom * Math.exp(-step), ...spot(event));
-}, { passive: false });
+  const turn = event.deltaY * (event.deltaMode === 1 ? 30 : 1);
+  // a trackpad pinch also arrives with ctrlKey set, but in much smaller steps
+  const step = event.ctrlKey ? Math.max(-25, Math.min(25, turn)) * 0.01 : Math.max(-120, Math.min(120, turn)) * 0.002;
+  zoomTo(zoom * Math.exp(-step), ...(overMap ? spot(event) : []));
+}
 
 const fingers = new Map();
 const pinch = () => {
@@ -410,6 +415,7 @@ viewer.addEventListener("pointerdown", event => { pressedOutside = event.target 
 viewer.addEventListener("click", event => { if (event.target === viewer && pressedOutside) viewer.close(); });
 viewer.addEventListener("close", () => {
   if (viewer.open) return;
+  removeEventListener("wheel", onWheel, { capture: true });
   shown = null;
   fingers.clear();
   picture.removeAttribute("src");
