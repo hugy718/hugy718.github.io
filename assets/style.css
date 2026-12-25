@@ -161,14 +161,21 @@ img { max-width: 100%; height: auto; }
 
 .foot { padding-block: 0 48px; }
 
-.viewer { width: min(1180px, 94vw); max-width: none; max-height: 94vh; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
+.viewer { width: 96vw; height: 94vh; height: 94dvh; max-width: none; max-height: none; padding: 0; border: 0; background: var(--paper); color: var(--ink); overflow: hidden; }
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .viewer::backdrop { background: rgb(17 19 17 / 0.78); }
-.viewer img { display: block; width: 100%; height: 70vh; object-fit: contain; background: var(--chart); }
-.viewer-text { display: flex; justify-content: space-between; align-items: start; gap: 24px; padding: 18px 24px 20px; }
+.stage { position: relative; overflow: hidden; background: var(--chart); touch-action: none; user-select: none; -webkit-user-select: none; cursor: zoom-in; }
+.stage.zoomed { cursor: grab; }
+.stage.zoomed.held { cursor: grabbing; }
+.stage:focus-visible { outline-offset: -3px; }
+.stage img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; }
+.viewer-text { display: flex; justify-content: space-between; align-items: start; gap: 12px 24px; padding: 14px 24px 16px; }
+.viewer-buttons { display: flex; flex: none; gap: 8px; }
 .viewer h2 { font-size: 1.375rem; margin-bottom: 4px; }
 .viewer p { margin: 0 0 4px; max-width: 44rem; font-size: 1rem; }
-.viewer button { flex: none; min-height: 44px; padding: 8px 16px; font: 1rem var(--display); color: inherit; background: var(--chart); border: 0; cursor: pointer; }
+.viewer button { flex: none; min-width: 44px; min-height: 44px; padding: 8px 14px; font: 1rem var(--display); color: inherit; background: var(--chart); border: 0; cursor: pointer; }
 .viewer button:hover { color: var(--red); }
+.viewer button[aria-disabled="true"] { color: var(--soft); opacity: 0.55; cursor: default; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 760px) {
@@ -184,8 +191,8 @@ img { max-width: 100%; height: auto; }
   .section { margin-top: 30px; }
   .section::before { margin-bottom: 22px; }
   .period { flex: 1 1 100%; order: 1; } /* the tags open right under Place and Kind */
-  .viewer img { height: 56vh; }
-  .viewer-text { flex-direction: column; }
+  .viewer { width: 100vw; height: 100vh; height: 100dvh; margin: 0; }
+  .viewer-text { flex-direction: column; padding: 12px 20px 16px; }
 }
 @media (max-width: 480px) {
   .teaser { grid-template-columns: minmax(0, 1fr); gap: 16px; }
