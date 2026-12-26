@@ -69,7 +69,7 @@ Plain HTML, CSS and JavaScript, with no build step.
 | File | What it holds |
 |---|---|
 | `index.html` | home page |
-| `maps.html` | map room: gallery, filters and zoomable viewer |
+| `maps.html` | map room: flip-through and grid views, filters and zoomable viewer |
 | `data/maps.js` | the list of maps; the comment at the top explains each field |
 | `assets/style.css` | all styles |
 
