@@ -11,7 +11,17 @@
    year    the period slider uses (and flipping through is sorted by) the first four-digit year written here
    tags    the Place and Kind filters are made from these. A map can have
            several of each. A new tag shows up by itself, so just spell it
-           the same way each time.                                             */
+           the same way each time.
+
+   To lay a map over the modern one ("On the map"), it also needs these two.
+   Without them it simply does not appear in that view.
+
+   corners  longitude and latitude of the scan's corners: top left, top right,
+            bottom right, bottom left. Found by matching churches, gates and
+            bridges on the sheet with the same places today
+   edge     outline of the part to show, leaving out margins, street indexes and
+            inset maps. Points are x, y in thousandths of the scan, from the top left
+   rough    optional: true when the sheet itself is too inexact to fit well       */
 
 window.MAPS = [
   {
@@ -23,7 +33,9 @@ window.MAPS = [
     width: 1846, height: 1127,
     source: "https://commons.wikimedia.org/wiki/File:Plan_of_the_Town_of_Singapore_(1822)_by_Lieutenant_Philip_Jackson_original.jpg",
     note: "",
-    tags: { place: ["Singapore", "Southeast Asia"], kind: ["Town plan"] }
+    tags: { place: ["Singapore", "Southeast Asia"], kind: ["Town plan"] },
+    corners: [[103.839245, 1.274667], [103.846328, 1.31587], [103.871456, 1.311551], [103.864393, 1.270359]],
+    edge: [[30, 55], [965, 38], [975, 945], [30, 945]]
   },
   {
     title: "Plan of the British Settlement of Singapore",
@@ -34,7 +46,10 @@ window.MAPS = [
     width: 1566, height: 2035,
     source: "https://commons.wikimedia.org/wiki/File:Plan_of_the_British_settlement_of_Singapore_published_1828.jpg",
     note: "",
-    tags: { place: ["Singapore", "Southeast Asia"], kind: ["Town plan", "Regional map"] }
+    tags: { place: ["Singapore", "Southeast Asia"], kind: ["Town plan", "Regional map"] },
+    corners: [[103.597436, 1.567988], [104.124366, 1.536558], [104.038371, 0.734929], [103.511441, 0.766369]],
+    edge: [[60, 55], [945, 53], [948, 512], [62, 512]],
+    rough: true
   },
   {
     title: "Sumatra and the Straits of Malacca",
@@ -78,7 +93,9 @@ window.MAPS = [
     width: 9126, height: 7876,
     source: "https://commons.wikimedia.org/wiki/File:1833_map_of_Vienna_by_by_the_SDUK.jpg",
     note: "",
-    tags: { place: ["Vienna", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Vienna", "Europe"], kind: ["Town plan"] },
+    corners: [[16.36017, 48.239471], [16.423314, 48.20404], [16.377417, 48.167708], [16.314273, 48.203165]],
+    edge: [[12, 12], [985, 12], [985, 590], [790, 590], [640, 850], [600, 950], [360, 985], [12, 945]]
   },
   {
     title: "Vienna",
@@ -89,7 +106,9 @@ window.MAPS = [
     width: 8243, height: 10294,
     source: "https://commons.wikimedia.org/wiki/File:1844_map_of_Vienna_by_Joseph_Meyer.jpg",
     note: "",
-    tags: { place: ["Vienna", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Vienna", "Europe"], kind: ["Town plan"] },
+    corners: [[16.37356, 48.252833], [16.441708, 48.214761], [16.370322, 48.158015], [16.302174, 48.196129]],
+    edge: [[222, 185], [945, 185], [945, 590], [770, 600], [735, 720], [690, 770], [660, 870], [330, 870], [280, 800], [200, 700], [55, 680], [55, 305], [222, 305]]
   },
   {
     title: "Vienna, inner city",
@@ -100,7 +119,9 @@ window.MAPS = [
     width: 3834, height: 4640, /* really 4845: a little less keeps the scan's black edge out of the gallery */
     source: "https://commons.wikimedia.org/wiki/File:1905-Wien-Meyers.jpg",
     note: "",
-    tags: { place: ["Vienna", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Vienna", "Europe"], kind: ["Town plan"] },
+    corners: [[16.331511, 48.231651], [16.395453, 48.232586], [16.397228, 48.17874], [16.333285, 48.177804]],
+    edge: [[250, 58], [940, 50], [940, 920], [70, 920], [65, 198], [250, 198]]
   },
   {
     title: "Berlin",
@@ -111,7 +132,9 @@ window.MAPS = [
     width: 2048, height: 1670,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b2_s0752a.jpg",
     note: "",
-    tags: { place: ["Berlin", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Berlin", "Europe"], kind: ["Town plan"] },
+    corners: [[13.335867, 52.544063], [13.457635, 52.542701], [13.455808, 52.482257], [13.33404, 52.483621]],
+    edge: [[21, 28], [838, 28], [838, 130], [975, 130], [975, 957], [21, 957]]
   },
   {
     title: "Berlin and its surroundings",
@@ -122,7 +145,9 @@ window.MAPS = [
     width: 3200, height: 2500,
     source: "https://commons.wikimedia.org/wiki/File:Umgebung_von_Berlin_Meyers_Konversationslexikon_1894.jpg",
     note: "",
-    tags: { place: ["Berlin", "Europe"], kind: ["Regional map"] }
+    tags: { place: ["Berlin", "Europe"], kind: ["Regional map"] },
+    corners: [[13.155558, 52.617531], [13.595915, 52.618268], [13.596863, 52.408902], [13.156506, 52.408161]],
+    edge: [[40, 30], [825, 30], [825, 135], [970, 135], [970, 955], [40, 955]]
   },
   {
     title: "Berlin and its surroundings",
@@ -133,7 +158,9 @@ window.MAPS = [
     width: 9488, height: 7192,
     source: "https://commons.wikimedia.org/wiki/File:Berlin_1905_Meyers_Konversationslexikon_6._Auflage.jpg",
     note: "",
-    tags: { place: ["Berlin", "Europe"], kind: ["Regional map"] }
+    tags: { place: ["Berlin", "Europe"], kind: ["Regional map"] },
+    corners: [[13.157832, 52.611103], [13.592569, 52.613217], [13.595209, 52.412721], [13.160471, 52.410596]],
+    edge: [[42, 25], [835, 25], [835, 155], [965, 155], [965, 955], [42, 955]]
   },
   {
     title: "Berlin, inner city",
@@ -144,7 +171,9 @@ window.MAPS = [
     width: 4422, height: 3461,
     source: "https://commons.wikimedia.org/wiki/File:Berlin_Innere_Stadt_Meyers_gro%C3%9Fes_Konversationslexikon_6._Auflage_1905.jpg",
     note: "",
-    tags: { place: ["Berlin", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Berlin", "Europe"], kind: ["Town plan"] },
+    corners: [[13.353897, 52.534273], [13.436191, 52.534136], [13.436015, 52.494932], [13.353721, 52.495069]],
+    edge: [[38, 22], [845, 22], [845, 140], [985, 140], [985, 978], [38, 978]]
   },
   {
     title: "Berlin, inner city",
@@ -155,7 +184,9 @@ window.MAPS = [
     width: 4008, height: 3196,
     source: "https://commons.wikimedia.org/wiki/File:Berlin_Innere_Stadt_Meyers_kleines_Konversationslexikon_7._Auflage_1908.jpg",
     note: "",
-    tags: { place: ["Berlin", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Berlin", "Europe"], kind: ["Town plan"] },
+    corners: [[13.352025, 52.535273], [13.438301, 52.535169], [13.438166, 52.493302], [13.35189, 52.493406]],
+    edge: [[35, 45], [825, 45], [825, 148], [958, 148], [958, 952], [35, 952]]
   },
   {
     title: "Hamburg and Altona",
@@ -265,7 +296,9 @@ window.MAPS = [
     width: 2048, height: 1626,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b3_s0386a.jpg",
     note: "",
-    tags: { place: ["Bremen", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Bremen", "Europe"], kind: ["Town plan"] },
+    corners: [[8.784275, 53.104319], [8.856192, 53.078749], [8.822395, 53.044444], [8.750479, 53.070034]],
+    edge: [[127, 195], [328, 195], [328, 33], [862, 33], [862, 525], [745, 525], [745, 734], [127, 734]]
   },
   {
     title: "Bremen",
@@ -276,7 +309,9 @@ window.MAPS = [
     width: 3518, height: 4268,
     source: "https://commons.wikimedia.org/wiki/File:Bremen-Meyers-1905.jpg",
     note: "",
-    tags: { place: ["Bremen", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Bremen", "Europe"], kind: ["Town plan"] },
+    corners: [[8.775384, 53.093156], [8.839739, 53.093241], [8.839911, 53.046337], [8.775555, 53.046252]],
+    edge: [[15, 27], [805, 27], [805, 140], [950, 140], [950, 580], [333, 580], [333, 540], [230, 457], [15, 457]]
   },
   {
     title: "Brunswick",
@@ -309,7 +344,9 @@ window.MAPS = [
     width: 2048, height: 1598,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b10_s0662a.jpg",
     note: "",
-    tags: { place: ["Leipzig", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Leipzig", "Europe"], kind: ["Town plan"] },
+    corners: [[12.33532, 51.352662], [12.419221, 51.352903], [12.419523, 51.312004], [12.335623, 51.311762]],
+    edge: [[128, 33], [862, 33], [862, 783], [128, 783]]
   },
   {
     title: "Leipzig and its suburbs",
@@ -320,7 +357,9 @@ window.MAPS = [
     width: 2523, height: 3150,
     source: "https://commons.wikimedia.org/wiki/File:Leipzig_Stadtplan_mit_Umgebung_1892-1898.jpg",
     note: "",
-    tags: { place: ["Leipzig", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Leipzig", "Europe"], kind: ["Town plan"] },
+    corners: [[12.304768, 51.388696], [12.442197, 51.38894], [12.442685, 51.281749], [12.305256, 51.281504]],
+    edge: [[50, 45], [960, 45], [960, 885], [775, 885], [775, 960], [333, 960], [333, 873], [50, 873]]
   },
   {
     title: "Mainz",
