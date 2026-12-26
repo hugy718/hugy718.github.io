@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Vollkorn:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#gallery">Skip to maps</a>
@@ -103,6 +103,9 @@
       <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
       <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
       <button type="button" id="zoom-fit">Fit</button>
+      <button type="button" id="viewer-globe" aria-label="Show on today's map" title="Show on today's map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19M4 7h16M4 17h16"/></svg>
+      </button>
       <button type="button" id="viewer-close">Close</button>
     </div>
   </div>
@@ -128,6 +131,7 @@ function open(map) {
   $("viewer-note").textContent = map.note || "";
   $("viewer-note").hidden = !map.note;
   $("viewer-source").href = map.source;
+  $("viewer-globe").hidden = !map.corners;
   viewer.showModal();
   addEventListener("wheel", onWheel, { passive: false, capture: true });
   place();
@@ -658,6 +662,19 @@ async function onMap(map) {
 $("fade").addEventListener("input", () => atlas && atlas.then(it => it.refade(), () => {}));
 $("atlas-all").addEventListener("click", () => atlas && atlas.then(it => it.everywhere(), () => {}));
 $("atlas-sheet").addEventListener("click", () => open(current));
+
+// the globe in the viewer: leave the sheet and show it in its place on today's map
+$("viewer-globe").addEventListener("click", () => {
+  current = shown;
+  viewer.close();
+  view = "map";
+  flipping = false;
+  update(); save();
+  // after the sheet is chosen above: frame it, wherever the modern map was left
+  atlas.then(it => { it.map.resize(); it.back(); }, () => {});
+  $("view-map").focus({ preventScroll: true });
+  $("atlas").scrollIntoView({ block: "nearest" });
+});
 
 // opened with tools/edit.ps1 on the owner's computer, the overlays can be adjusted
 if (location.hostname === "localhost") {
