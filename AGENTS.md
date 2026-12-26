@@ -69,13 +69,17 @@ Plain HTML, CSS and JavaScript, with no build step.
 | File | What it holds |
 |---|---|
 | `index.html` | home page |
-| `maps.html` | map room: flip-through and grid views, filters and zoomable viewer |
+| `maps.html` | map room: flip-through, grid and "On the map" views, filters and zoomable viewer |
 | `data/maps.js` | the list of maps; the comment at the top explains each field |
 | `assets/style.css` | all styles |
+| `assets/atlas.js` | the "On the map" view: old maps laid over the modern one |
 
 - To preview, serve the folder with any static web server.
 - When `assets/style.css` changes, raise the number in `style.css?v=` in both
-  pages, or returning visitors may see the old styles for a while.
+  pages, or returning visitors may see the old styles for a while. The same goes
+  for `atlas.js?v=` in `maps.html`.
+- The modern map uses MapLibre GL (from unpkg, with a checksum to update along
+  with the version) and OpenFreeMap. Keep the OpenStreetMap credit visible.
 - Maps load from Wikimedia Commons. Use only public domain or freely licensed
   scans, link each one to its source page, and check dates against the sheet
   where possible.

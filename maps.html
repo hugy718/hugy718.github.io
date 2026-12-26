@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Vollkorn:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#gallery">Skip to maps</a>
@@ -35,7 +35,7 @@
     </svg>
     <div>
       <h1>Map room</h1>
-      <p>Old maps from public online collections. Open any plate for a closer look and a link to its source.</p>
+      <p>Old maps from public online collections. Open any plate for a closer look and a link to its source, or lay it over the modern map.</p>
     </div>
   </div>
 </header>
@@ -59,10 +59,23 @@
     <div class="views" role="group" aria-label="View">
       <button type="button" id="view-flip">Flip through</button>
       <button type="button" id="view-grid">Grid</button>
+      <button type="button" id="view-map">On the map</button>
     </div>
   </div>
   </div>
   <div class="gallery wrap" id="gallery"></div>
+  <div class="atlas wrap" id="atlas" hidden>
+    <div class="atlas-map" id="atlas-map" role="region" aria-label="Modern map with the old map on top"></div>
+    <p class="atlas-word" id="atlas-word" role="status"></p>
+    <div class="atlas-tools">
+      <div class="years" id="years" role="group" aria-label="Maps of this city"></div>
+      <label class="fade">Today <input type="range" id="fade" min="0" max="100" value="80" aria-label="How strongly the old map shows"> Old map</label>
+      <div class="atlas-moves">
+        <button type="button" id="atlas-all">All cities</button>
+        <button type="button" id="atlas-sheet">Whole sheet</button>
+      </div>
+    </div>
+  </div>
   <div class="flip-bar wrap" id="flip-bar" hidden>
     <button type="button" id="flip-back" aria-label="Previous map">‹</button>
     <div class="flip-text" id="flip-text">
@@ -162,14 +175,19 @@ function swapIn(url) {
   next.src = url;
 }
 
-// past the 1920px picture, fetch the scan itself (or 3840px of a very large one),
-// but only when it is clearly larger
+// the scan itself (or 3840px of a very large one), but only when it is clearly
+// larger than the 1920px picture
+function sharper(map) {
+  const large = map.large || "";
+  if (map.width < 2400 || !large.includes("/1920px-")) return "";
+  return map.width > 3840 ? large.replace("/1920px-", "/3840px-")
+    : large.replace("//thumb.", "//upload.").replace("/thumb/", "/").replace(/\/1920px-[^/]*$/, "");
+}
+
 function sharpen(pixels) {
-  const large = shown.large || "";
-  if (sharpest || pixels <= 1920 || shown.width < 2400 || !large.includes("/1920px-")) return;
+  if (sharpest || pixels <= 1920 || !sharper(shown)) return;
   sharpest = true;
-  swapIn(shown.width > 3840 ? large.replace("/1920px-", "/3840px-")
-    : large.replace("//thumb.", "//upload.").replace("/thumb/", "/").replace(/\/1920px-[^/]*$/, ""));
+  swapIn(sharper(shown));
 }
 
 picture.addEventListener("load", () => {
@@ -281,6 +299,7 @@ for (const map of window.MAPS) {
 const GROUPS = { place: "Place", kind: "Kind" };
 const chosen = {}, options = [], panels = [];
 const asked = new URLSearchParams(location.search);
+let view = ["grid", "map"].includes(asked.get("view")) ? asked.get("view") : "flip";
 const tagsOf = (map, group) => (map.tags && map.tags[group]) || [];
 
 // the slider runs between round years that take in every map
@@ -292,7 +311,9 @@ const from = $("from"), to = $("to");
 const allYears = () => !years.length || (+from.value === FIRST && +to.value === LAST);
 const inPeriod = map => allYears() || (yearOf(map) >= +from.value && yearOf(map) <= +to.value);
 
-const fits = (map, skip) => inPeriod(map) && Object.keys(GROUPS).every(group =>
+// only maps with corners can lie on the modern map
+const placed = map => view !== "map" || Boolean(map.corners);
+const fits = (map, skip) => placed(map) && inPeriod(map) && Object.keys(GROUPS).every(group =>
   group === skip || !chosen[group].size || tagsOf(map, group).some(tag => chosen[group].has(tag)));
 
 for (const input of [from, to]) {
@@ -385,7 +406,7 @@ for (const [group, label] of Object.entries(GROUPS)) {
 const gallery = $("gallery");
 const TURN = 62 * Math.PI / 180;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-let flipping = asked.get("view") !== "grid";
+let flipping = view === "flip";
 // oldest first; maps of the same year keep the order of the list, so by city
 const byYear = [...window.MAPS].sort((a, b) => (yearOf(a) || 9999) - (yearOf(b) || 9999));
 let line = [], current = null, at = 0, goal = 0, frame = 0, lastFrame = 0;
@@ -430,13 +451,17 @@ function lay() {
   });
 }
 
+function describe() {
+  $("flip-title").textContent = current.title;
+  $("flip-maker").textContent = current.maker + ", " + current.year;
+  $("flip-place").textContent = line.indexOf(current) + 1 + " of " + line.length;
+}
+
 function label() {
   current = nth(goal);
   // when the focus moves along with the plates, their own names are read out
   $("flip-text").setAttribute("aria-live", gallery.contains(document.activeElement) ? "off" : "polite");
-  $("flip-title").textContent = current.title;
-  $("flip-maker").textContent = current.maker + ", " + current.year;
-  $("flip-place").textContent = line.indexOf(current) + 1 + " of " + line.length;
+  describe();
   const { round } = rack();
   $("flip-back").setAttribute("aria-disabled", !round && goal <= 0);
   $("flip-next").setAttribute("aria-disabled", !round && goal >= line.length - 1);
@@ -474,10 +499,10 @@ function stepsTo(map) {
 function restack() {
   line = byYear.filter(map => !plates.get(map).hidden);
   gallery.classList.toggle("flip", flipping);
-  $("flip-bar").hidden = !flipping || !line.length;
-  gallery.hidden = !line.length;
-  $("view-flip").setAttribute("aria-pressed", flipping);
-  $("view-grid").setAttribute("aria-pressed", !flipping);
+  $("flip-bar").hidden = view === "grid" || !line.length;
+  gallery.hidden = view === "map" || !line.length;
+  $("atlas").hidden = view !== "map" || !line.length;
+  for (const name of ["flip", "grid", "map"]) $("view-" + name).setAttribute("aria-pressed", view === name);
   if (!line.length) return;
   if (!line.includes(current)) {
     const from = byYear.indexOf(current);
@@ -487,6 +512,7 @@ function restack() {
   frame = 0;
   at = goal = line.indexOf(current);
   if (flipping) { label(); lay(); return; }
+  if (view === "map") { lineUp(); onMap(current); return; }
   for (const plate of plates.values()) {
     plate.classList.remove("far");
     plate.firstChild.tabIndex = 0;
@@ -494,10 +520,11 @@ function restack() {
   }
 }
 
-$("flip-back").addEventListener("click", () => flipTo(goal - 1));
-$("flip-next").addEventListener("click", () => flipTo(goal + 1));
-for (const [id, flip] of [["view-flip", true], ["view-grid", false]]) {
-  $(id).addEventListener("click", () => { flipping = flip; restack(); save(); });
+for (const [id, step] of [["flip-back", -1], ["flip-next", 1]]) {
+  $(id).addEventListener("click", () => view === "map" ? onMap(nth(line.indexOf(current) + step)) : flipTo(goal + step));
+}
+for (const name of ["flip", "grid", "map"]) {
+  $("view-" + name).addEventListener("click", () => { view = name; flipping = view === "flip"; update(); save(); });
 }
 new ResizeObserver(() => { if (flipping && line.length) { label(); lay(); } }).observe(gallery);
 
@@ -569,6 +596,68 @@ gallery.addEventListener("wheel", event => {
   scrolled = 0;
 }, { passive: false });
 
+/* ---------- On the map ----------
+   The old maps laid over today's, drawn by assets/atlas.js. */
+let atlas = null, cities = new Map();
+
+function openAtlas() {
+  const ready = window.createAtlas ? Promise.resolve() : new Promise((done, fail) => {
+    document.head.append(Object.assign(document.createElement("script"), { src: "assets/atlas.js?v=1", onload: done, onerror: fail }));
+  });
+  return ready.then(() => createAtlas({
+    box: $("atlas-map"), sharper,
+    fade: () => $("fade").value / 100,
+    onPlace: name => {
+      if (name === cityOf(current)) atlas.then(it => it.back());
+      else onMap(cities.get(name)[0]);
+    },
+  }));
+}
+
+const cityOf = map => tagsOf(map, "place")[0];
+const say = word => { $("atlas-word").textContent = word; };
+
+function lineUp() {
+  cities = new Map();
+  for (const map of line) cities.set(cityOf(map), [...(cities.get(cityOf(map)) || []), map]);
+}
+
+async function onMap(map) {
+  current = map;
+  $("flip-text").setAttribute("aria-live", "polite");
+  for (const id of ["flip-back", "flip-next"]) $(id).setAttribute("aria-disabled", line.length < 2);
+  describe();
+  if (map.rough) $("flip-maker").textContent += ". Fits only roughly";
+  const focused = $("years").contains(document.activeElement);
+  $("years").replaceChildren(...cities.get(cityOf(map)).map(other => {
+    const button = Object.assign(document.createElement("button"), { type: "button", textContent: other.year.replace("about ", "c. ").replace(/^drawn (\d+).*/, "$1") });
+    button.setAttribute("aria-label", other.title + ", " + other.year);
+    button.title = other.title;
+    button.setAttribute("aria-pressed", other === map);
+    button.addEventListener("click", () => onMap(other));
+    return button;
+  }));
+  if (focused) $("years").querySelector('[aria-pressed="true"]').focus();
+
+  say(atlas ? "" : "Unrolling the modern map…");
+  let it;
+  try {
+    it = await (atlas = atlas || openAtlas());
+  } catch {
+    atlas = null;
+    say("The modern map could not be opened here. It needs WebGL and a connection to openfreemap.org.");
+    return;
+  }
+  if (current !== map || view !== "map") return;
+  say("");
+  it.places(cities);
+  try { await it.show(map); } catch { if (current === map) say("This scan did not load. Please try again later."); }
+}
+
+$("fade").addEventListener("input", () => atlas && atlas.then(it => it.refade(), () => {}));
+$("atlas-all").addEventListener("click", () => atlas && atlas.then(it => it.everywhere(), () => {}));
+$("atlas-sheet").addEventListener("click", () => open(current));
+
 function update() {
   let shown = 0;
   for (const [map, plate] of plates) {
@@ -596,7 +685,9 @@ function update() {
   $("to-year").textContent = to.value;
 
   const filtered = !allYears() || Object.values(chosen).some(tags => tags.size);
-  $("count").textContent = !filtered ? plates.size + " maps"
+  $("count").textContent = view === "map"
+    ? (shown ? shown + " of " + plates.size + " maps" : "None of these maps") + (filtered && shown ? " shown on today's map" : shown === 1 ? " is on today's map so far" : " are on today's map so far")
+    : !filtered ? plates.size + " maps"
     : shown ? "Showing " + shown + " of " + plates.size + " maps" : "No map fits all of these choices.";
   $("clear").hidden = !filtered;
   restack();
@@ -607,7 +698,7 @@ function save() {
   const query = new URLSearchParams();
   for (const group in chosen) for (const tag of chosen[group]) query.append(group, tag);
   if (!allYears()) { query.set("from", from.value); query.set("to", to.value); }
-  if (!flipping) query.set("view", "grid");
+  if (!flipping) query.set("view", view);
   history.replaceState(null, "", location.pathname + (query.size ? "?" + query : "") + location.hash);
 }
 
