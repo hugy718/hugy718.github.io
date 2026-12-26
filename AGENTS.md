@@ -73,6 +73,8 @@ Plain HTML, CSS and JavaScript, with no build step.
 | `data/maps.js` | the list of maps; the comment at the top explains each field |
 | `assets/style.css` | all styles |
 | `assets/atlas.js` | the "On the map" view: old maps laid over the modern one |
+| `tools/edit.ps1` | opens the site on the owner's computer with the tool for adjusting overlays |
+| `tools/adjust.js` | that tool; visitors never load it |
 
 - To preview, serve the folder with any static web server.
 - When `assets/style.css` changes, raise the number in `style.css?v=` in both
@@ -80,6 +82,10 @@ Plain HTML, CSS and JavaScript, with no build step.
   for `atlas.js?v=` in `maps.html`.
 - The modern map uses MapLibre GL (from unpkg, with a checksum to update along
   with the version) and OpenFreeMap. Keep the OpenStreetMap credit visible.
+- To shift, turn or resize an overlay, run
+  `powershell -ExecutionPolicy Bypass -File tools\edit.ps1` and press **Adjust**.
+  **Save** writes the corners into `data/maps.js` in this folder; publish them with
+  a pull request. Positions the owner has saved are theirs: do not recalculate them.
 - Maps load from Wikimedia Commons. Use only public domain or freely licensed
   scans, link each one to its source page, and check dates against the sheet
   where possible.

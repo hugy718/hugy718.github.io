@@ -70,7 +70,7 @@
     <div class="atlas-tools">
       <div class="years" id="years" role="group" aria-label="Maps of this city"></div>
       <label class="fade">Today <input type="range" id="fade" min="0" max="100" value="80" aria-label="How strongly the old map shows"> Old map</label>
-      <div class="atlas-moves">
+      <div class="atlas-moves" id="atlas-moves">
         <button type="button" id="atlas-all">All cities</button>
         <button type="button" id="atlas-sheet">Whole sheet</button>
       </div>
@@ -627,6 +627,7 @@ async function onMap(map) {
   $("flip-text").setAttribute("aria-live", "polite");
   for (const id of ["flip-back", "flip-next"]) $(id).setAttribute("aria-disabled", line.length < 2);
   describe();
+  document.dispatchEvent(new CustomEvent("sheet", { detail: map }));
   if (map.rough) $("flip-maker").textContent += ". Fits only roughly";
   const focused = $("years").contains(document.activeElement);
   $("years").replaceChildren(...cities.get(cityOf(map)).map(other => {
@@ -657,6 +658,13 @@ async function onMap(map) {
 $("fade").addEventListener("input", () => atlas && atlas.then(it => it.refade(), () => {}));
 $("atlas-all").addEventListener("click", () => atlas && atlas.then(it => it.everywhere(), () => {}));
 $("atlas-sheet").addEventListener("click", () => open(current));
+
+// opened with tools/edit.ps1 on the owner's computer, the overlays can be adjusted
+if (location.hostname === "localhost") {
+  fetch("can-save").then(answer => {
+    if (answer.ok) document.head.append(Object.assign(document.createElement("script"), { src: "tools/adjust.js" }));
+  }, () => {});
+}
 
 function update() {
   let shown = 0;

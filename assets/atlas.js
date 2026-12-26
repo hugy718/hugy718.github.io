@@ -158,7 +158,8 @@ window.createAtlas = async function ({ box, fade, sharper, onPlace }) {
   }
 
   return {
-    show, places, everywhere,
+    map, show, places, everywhere,
+    reshape: sheet => shown === sheet && layer && map.getSource(layer).setCoordinates(sheet.corners),
     back: () => shown && map.fitBounds(extent(shown), { padding: 24, ...pace() }),
     refade: () => layer && map.setPaintProperty(layer, "raster-opacity", fade()),
   };
