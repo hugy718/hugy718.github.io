@@ -1,5 +1,6 @@
 /* The map room reads its plates from this list, in this order.
    Maps of the same city sit together, oldest first, so they can be compared.
+   That is the order of the grid; flipping through goes by year instead.
    To add a map, copy one { ... } block and change the values.
 
    image   picture shown in the gallery, about 960px wide
@@ -7,7 +8,7 @@
    width, height   size of the picture in pixels (only the proportions matter)
    source  the page the map comes from
    note    optional: why you like it, or what to look for
-   year    the period slider uses the first four-digit year written here
+   year    the period slider uses (and flipping through is sorted by) the first four-digit year written here
    tags    the Place and Kind filters are made from these. A map can have
            several of each. A new tag shows up by itself, so just spell it
            the same way each time.                                             */

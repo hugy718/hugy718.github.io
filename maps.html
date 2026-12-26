@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Vollkorn:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#gallery">Skip to maps</a>
@@ -40,7 +40,8 @@
   </div>
 </header>
 
-<main class="wrap">
+<main>
+  <div class="wrap">
   <div class="filters" id="filters" hidden>
     <div class="toggles" id="toggles"></div>
     <div class="period" id="period" role="group" aria-label="Period">
@@ -53,9 +54,25 @@
       <output id="to-year" for="to"></output>
     </div>
   </div>
-  <p class="count"><span id="count" role="status"></span> <button type="button" id="clear" hidden>Show all</button></p>
-  <div class="gallery" id="gallery"></div>
-  <noscript><p>The gallery needs JavaScript to show the maps.</p></noscript>
+  <div class="count">
+    <p><span id="count" role="status"></span> <button type="button" id="clear" hidden>Show all</button></p>
+    <div class="views" role="group" aria-label="View">
+      <button type="button" id="view-flip">Flip through</button>
+      <button type="button" id="view-grid">Grid</button>
+    </div>
+  </div>
+  </div>
+  <div class="gallery wrap" id="gallery"></div>
+  <div class="flip-bar wrap" id="flip-bar" hidden>
+    <button type="button" id="flip-back" aria-label="Previous map">‹</button>
+    <div class="flip-text" id="flip-text">
+      <strong id="flip-title"></strong>
+      <span id="flip-maker"></span>
+      <span id="flip-place"></span>
+    </div>
+    <button type="button" id="flip-next" aria-label="Next map">›</button>
+  </div>
+  <noscript><p class="wrap">The gallery needs JavaScript to show the maps.</p></noscript>
 </main>
 
 <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
@@ -238,12 +255,14 @@ for (const map of window.MAPS) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "neatline";
-  button.addEventListener("click", () => open(map));
+  // while flipping, a plate at the side comes to the middle first
+  button.addEventListener("click", () => flipping && map !== current ? flipTo(goal + stepsTo(map)) : open(map));
 
   const image = document.createElement("img");
   image.src = map.image;
   image.alt = "Open " + map.title + ", " + map.year;
   image.loading = "lazy";
+  image.draggable = false;
   button.append(image);
 
   const caption = document.createElement("figcaption");
@@ -359,6 +378,197 @@ for (const [group, label] of Object.entries(GROUPS)) {
   show(panel, false);
 }
 
+/* ---------- Flip through ----------
+   The same plates hang from one rail: the one in the middle faces you, the rest
+   turn away to either side. `at` is the plate in the middle and may lie between
+   two of them while they move; `goal` is the one they are moving to. */
+const gallery = $("gallery");
+const TURN = 62 * Math.PI / 180;
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let flipping = asked.get("view") !== "grid";
+// oldest first; maps of the same year keep the order of the list, so by city
+const byYear = [...window.MAPS].sort((a, b) => (yearOf(a) || 9999) - (yearOf(b) || 9999));
+let line = [], current = null, at = 0, goal = 0, frame = 0, lastFrame = 0;
+
+const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+const nth = i => line[((i % line.length) + line.length) % line.length];
+
+// everything that follows from the size of the window
+function rack() {
+  const room = gallery.clientWidth / 2;
+  const tall = gallery.clientHeight - 64, wide = Math.min(room * 1.24, 680);
+  const strip = clamp(room * 0.07, 13, 54), first = strip * 2;
+  const reach = Math.min(9, Math.ceil((room - first) / strip));
+  // with enough plates the last one leads round to the first again
+  return { tall, wide, strip, first, reach, round: line.length > 2 * reach + 1 };
+}
+
+function lay() {
+  if (!flipping || !line.length || !gallery.clientWidth) return;
+  const { tall, wide, strip, first, reach, round } = rack();
+  const half = map => Math.min(wide, tall * map.width / map.height) / 2;
+  const low = Math.floor(at), part = at - low;
+  const middle = half(nth(low)) * (1 - part) + half(nth(low + 1)) * part;
+
+  line.forEach((map, i) => {
+    const plate = plates.get(map);
+    let off = i - at;
+    if (round) off -= line.length * Math.round(off / line.length);
+    const far = Math.abs(off), side = Math.sign(off), turned = Math.min(far, 1);
+    plate.classList.toggle("far", far >= reach + 1);
+    plate.firstChild.tabIndex = map === current ? 0 : -1;
+    if (far >= reach + 1) return;
+    // the outer edges sit at even steps, so every plate shows the same strip
+    const edge = middle + first + Math.max(0, far - 1) * strip;
+    const across = side * turned * (edge - half(map) * Math.cos(TURN));
+    const back = turned * (-60 - half(map) * Math.sin(TURN));
+    plate.style.width = half(map) * 2 + "px";
+    plate.style.transform = "translateX(-50%) translate3d(" + across + "px, 0, " + back + "px) rotateY(" + -side * turned * TURN + "rad)";
+    plate.style.zIndex = Math.round(100 - far * 4);
+    plate.style.opacity = clamp(reach + 1 - far, 0, 1);
+    plate.style.setProperty("--shade", turned * 0.16 + far * 0.02);
+  });
+}
+
+function label() {
+  current = nth(goal);
+  // when the focus moves along with the plates, their own names are read out
+  $("flip-text").setAttribute("aria-live", gallery.contains(document.activeElement) ? "off" : "polite");
+  $("flip-title").textContent = current.title;
+  $("flip-maker").textContent = current.maker + ", " + current.year;
+  $("flip-place").textContent = line.indexOf(current) + 1 + " of " + line.length;
+  const { round } = rack();
+  $("flip-back").setAttribute("aria-disabled", !round && goal <= 0);
+  $("flip-next").setAttribute("aria-disabled", !round && goal >= line.length - 1);
+}
+
+function glide(now) {
+  at += (goal - at) * (1 - Math.exp(-Math.min(50, now - lastFrame) / 110));
+  lastFrame = now;
+  if (Math.abs(goal - at) < 0.002) at = goal;
+  frame = at === goal ? 0 : requestAnimationFrame(glide);
+  lay();
+}
+
+function flipTo(next) {
+  if (!line.length) return;
+  const { round, reach } = rack();
+  const focused = plates.get(current).contains(document.activeElement);
+  goal = round ? next : clamp(next, 0, line.length - 1);
+  // a long jump only shows its last few plates
+  if (Math.abs(goal - at) > reach) at = goal - Math.sign(goal - at) * 3;
+  if (calm.matches) at = goal;
+  label();
+  lay();
+  if (focused) plates.get(current).firstChild.focus({ preventScroll: true });
+  if (at !== goal && !frame) { lastFrame = performance.now(); frame = requestAnimationFrame(glide); }
+}
+
+// steps from the middle to a plate, the short way round
+function stepsTo(map) {
+  const off = line.indexOf(map) - goal;
+  return rack().round ? off - line.length * Math.round(off / line.length) : off;
+}
+
+// after a filter: stay on the same plate, or on the next one that is left
+function restack() {
+  line = byYear.filter(map => !plates.get(map).hidden);
+  gallery.classList.toggle("flip", flipping);
+  $("flip-bar").hidden = !flipping || !line.length;
+  gallery.hidden = !line.length;
+  $("view-flip").setAttribute("aria-pressed", flipping);
+  $("view-grid").setAttribute("aria-pressed", !flipping);
+  if (!line.length) return;
+  if (!line.includes(current)) {
+    const from = byYear.indexOf(current);
+    current = line.find(map => byYear.indexOf(map) >= from) || line[line.length - 1];
+  }
+  cancelAnimationFrame(frame);
+  frame = 0;
+  at = goal = line.indexOf(current);
+  if (flipping) { label(); lay(); return; }
+  for (const plate of plates.values()) {
+    plate.classList.remove("far");
+    plate.firstChild.tabIndex = 0;
+    for (const name of ["width", "transform", "z-index", "opacity", "--shade"]) plate.style.removeProperty(name);
+  }
+}
+
+$("flip-back").addEventListener("click", () => flipTo(goal - 1));
+$("flip-next").addEventListener("click", () => flipTo(goal + 1));
+for (const [id, flip] of [["view-flip", true], ["view-grid", false]]) {
+  $(id).addEventListener("click", () => { flipping = flip; restack(); save(); });
+}
+new ResizeObserver(() => { if (flipping && line.length) { label(); lay(); } }).observe(gallery);
+
+gallery.addEventListener("keydown", event => {
+  if (!flipping || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key === "ArrowLeft") flipTo(goal - 1);
+  else if (event.key === "ArrowRight") flipTo(goal + 1);
+  else if (event.key === "Home") flipTo(goal + stepsTo(line[0]));
+  else if (event.key === "End") flipTo(goal + stepsTo(line[line.length - 1]));
+  else return;
+  event.preventDefault();
+});
+
+// drag or swipe sideways; up and down still scrolls the page
+let drag = null, dragged = false;
+gallery.addEventListener("pointerdown", event => {
+  dragged = false;
+  if (flipping && !event.button && event.isPrimary) drag = { x: event.clientX, from: at, speed: 0, time: event.timeStamp };
+});
+gallery.addEventListener("pointermove", event => {
+  if (!drag || !event.isPrimary) return;
+  if (!event.buttons) { drag = null; return; }
+  if (!dragged) {
+    if (Math.abs(event.clientX - drag.x) < 7) return;
+    dragged = true;
+    drag.x = event.clientX;
+    drag.from = at;
+    gallery.setPointerCapture(event.pointerId);
+    gallery.classList.add("held");
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  const { round, first } = rack(), before = at;
+  at = drag.from - (event.clientX - drag.x) / (first * 1.6);
+  if (!round) at = clamp(at, -0.3, line.length - 0.7);
+  const passed = event.timeStamp - drag.time;
+  if (passed > 0) drag.speed = drag.speed * 0.6 + (at - before) / passed * 0.4;
+  drag.time = event.timeStamp;
+  goal = round ? Math.round(at) : clamp(Math.round(at), 0, line.length - 1);
+  if (nth(goal) !== current) label();
+  lay();
+});
+for (const type of ["pointerup", "pointercancel"]) {
+  gallery.addEventListener(type, event => {
+    if (drag && dragged) {
+      // a quick flick carries on for a few plates
+      const flick = event.timeStamp - drag.time < 80 ? clamp(drag.speed * 160, -4, 4) : 0;
+      flipTo(Math.round(at + flick));
+    }
+    drag = null;
+    gallery.classList.remove("held");
+  });
+}
+gallery.addEventListener("click", event => {
+  if (!dragged) return;
+  dragged = false;
+  event.preventDefault();
+  event.stopPropagation();
+}, true);
+
+// a sideways scroll on a trackpad flips too
+let scrolled = 0;
+gallery.addEventListener("wheel", event => {
+  if (!flipping || event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+  event.preventDefault();
+  scrolled += event.deltaX * (event.deltaMode === 1 ? 30 : 1);
+  if (Math.abs(scrolled) < 60) return;
+  flipTo(goal + Math.sign(scrolled));
+  scrolled = 0;
+}, { passive: false });
+
 function update() {
   let shown = 0;
   for (const [map, plate] of plates) {
@@ -389,6 +599,7 @@ function update() {
   $("count").textContent = !filtered ? plates.size + " maps"
     : shown ? "Showing " + shown + " of " + plates.size + " maps" : "No map fits all of these choices.";
   $("clear").hidden = !filtered;
+  restack();
 }
 
 // keep the choice in the address, so a filtered view can be shared
@@ -396,6 +607,7 @@ function save() {
   const query = new URLSearchParams();
   for (const group in chosen) for (const tag of chosen[group]) query.append(group, tag);
   if (!allYears()) { query.set("from", from.value); query.set("to", to.value); }
+  if (!flipping) query.set("view", "grid");
   history.replaceState(null, "", location.pathname + (query.size ? "?" + query : "") + location.hash);
 }
 
