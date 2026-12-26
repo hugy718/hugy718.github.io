@@ -386,6 +386,8 @@ const gallery = $("gallery");
 const TURN = 62 * Math.PI / 180;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 let flipping = asked.get("view") !== "grid";
+// oldest first; maps of the same year keep the order of the list, so by city
+const byYear = [...window.MAPS].sort((a, b) => (yearOf(a) || 9999) - (yearOf(b) || 9999));
 let line = [], current = null, at = 0, goal = 0, frame = 0, lastFrame = 0;
 
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -470,7 +472,7 @@ function stepsTo(map) {
 
 // after a filter: stay on the same plate, or on the next one that is left
 function restack() {
-  line = [...plates.keys()].filter(map => !plates.get(map).hidden);
+  line = byYear.filter(map => !plates.get(map).hidden);
   gallery.classList.toggle("flip", flipping);
   $("flip-bar").hidden = !flipping || !line.length;
   gallery.hidden = !line.length;
@@ -478,8 +480,8 @@ function restack() {
   $("view-grid").setAttribute("aria-pressed", !flipping);
   if (!line.length) return;
   if (!line.includes(current)) {
-    const order = [...plates.keys()], from = order.indexOf(current);
-    current = line.find(map => order.indexOf(map) >= from) || line[line.length - 1];
+    const from = byYear.indexOf(current);
+    current = line.find(map => byYear.indexOf(map) >= from) || line[line.length - 1];
   }
   cancelAnimationFrame(frame);
   frame = 0;
