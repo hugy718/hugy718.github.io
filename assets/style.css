@@ -229,6 +229,8 @@ img { max-width: 100%; height: auto; }
 .viewer p { margin: 0 0 4px; max-width: 44rem; font-size: 1rem; }
 .viewer button { flex: none; min-width: 44px; min-height: 44px; padding: 8px 14px; font: 1rem var(--display); color: inherit; background: var(--chart); border: 0; cursor: pointer; }
 .viewer button:hover { color: var(--red); }
+#viewer-globe:not([hidden]) { display: grid; place-items: center; padding: 8px; }
+#viewer-globe svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .viewer button[aria-disabled="true"] { color: var(--soft); opacity: 0.55; cursor: default; }
 
 /* ---------- Small screens ---------- */
