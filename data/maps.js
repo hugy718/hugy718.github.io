@@ -73,7 +73,9 @@ window.MAPS = [
     width: 1402, height: 1284,
     source: "https://commons.wikimedia.org/wiki/File:Batavia_MKL_Bd._2_1890_(131578766).jpg",
     note: "",
-    tags: { place: ["Jakarta", "Southeast Asia"], kind: ["Town plan", "Regional map"] }
+    tags: { place: ["Jakarta", "Southeast Asia"], kind: ["Town plan", "Regional map"] },
+    corners: [[106.768087, -6.079575], [106.892235, -6.078059], [106.892116, -6.188728], [106.767967, -6.190244]],
+    edge: [[10, 250], [215, 195], [890, 195], [890, 10], [993, 10], [993, 990], [10, 990]]
   },
   {
     title: "Bangkok and the river to the sea",
@@ -135,7 +137,9 @@ window.MAPS = [
     crop: [143, 160, 822, 798],
     source: "https://commons.wikimedia.org/wiki/File:Berlin._%28with%29_Berlin_und_Umgegend._Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_berlin-with-berlin-und-umgegend-stich-druck-und-verlag-des-geographisc-00684037%29.jpg",
     note: "Sheet 124. The sheet has no date; the ones numbered around it are from 1849. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Berlin", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Berlin", "Europe"], kind: ["Town plan"] },
+    corners: [[13.304317, 52.551524], [13.498318, 52.551306], [13.496461, 52.46227], [13.30246, 52.462489]],
+    edge: [[172, 197], [651, 194], [652, 316], [789, 314], [792, 640], [500, 645], [492, 607], [480, 607], [470, 645], [172, 645]]
   },
   {
     title: "Berlin",
@@ -211,7 +215,9 @@ window.MAPS = [
     width: 3096, height: 1721,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b8_s0039a.jpg",
     note: "",
-    tags: { place: ["Hamburg", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Hamburg", "Europe"], kind: ["Town plan"] },
+    corners: [[9.928746, 53.569056], [10.038174, 53.568432], [10.037938, 53.532194], [9.92851, 53.532819]],
+    edge: [[189, 31], [983, 31], [983, 952], [18, 952], [18, 142], [189, 142]]
   },
   {
     title: "Hamburg and its surroundings",
@@ -244,7 +250,9 @@ window.MAPS = [
     width: 5301, height: 6840,
     source: "https://commons.wikimedia.org/wiki/File:Hannover_Stadtplan_1888_Meyers_Konversations-Lexikon_4._Auflage_Band_8_Seite_138a%2B138b.jpg",
     note: "",
-    tags: { place: ["Hanover", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Hanover", "Europe"], kind: ["Town plan"] },
+    corners: [[9.67767, 52.395755], [9.757405, 52.406388], [9.779244, 52.344219], [9.699508, 52.333571]],
+    edge: [[211, 57], [934, 57], [934, 784], [211, 784]]
   },
   {
     title: "Hanover",
@@ -255,7 +263,9 @@ window.MAPS = [
     width: 4252, height: 5476,
     source: "https://commons.wikimedia.org/wiki/File:Hannover_Stadtplan_1895_Meyers_Konversations-Lexikon_5._Auflage_Band_8_Seite_350a2.jpg",
     note: "",
-    tags: { place: ["Hanover", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Hanover", "Europe"], kind: ["Town plan"] },
+    corners: [[9.691991, 52.39665], [9.756884, 52.405703], [9.772553, 52.354737], [9.707661, 52.345673]],
+    edge: [[58, 43], [769, 43], [769, 103], [946, 103], [946, 949], [58, 949]]
   },
   {
     title: "Dresden",
@@ -266,7 +276,9 @@ window.MAPS = [
     width: 2048, height: 2558,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b5_s0141a.jpg",
     note: "",
-    tags: { place: ["Dresden", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Dresden", "Europe"], kind: ["Town plan"] },
+    corners: [[13.715887, 51.097917], [13.793732, 51.083187], [13.759588, 51.018487], [13.681743, 51.033237]],
+    edge: [[191, 37], [976, 37], [976, 865], [191, 865]]
   },
   {
     title: "Dresden",
@@ -277,7 +289,9 @@ window.MAPS = [
     width: 2938, height: 3758,
     source: "https://commons.wikimedia.org/wiki/File:Dresden_Map_1895.jpg",
     note: "",
-    tags: { place: ["Dresden", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Dresden", "Europe"], kind: ["Town plan"] },
+    corners: [[13.714358, 51.098046], [13.791734, 51.081891], [13.761218, 51.019222], [13.683843, 51.0354]],
+    edge: [[182, 35], [985, 35], [985, 864], [182, 864]]
   },
   {
     title: "Munich",
@@ -289,7 +303,9 @@ window.MAPS = [
     crop: [58, 34, 862, 925],
     source: "https://commons.wikimedia.org/wiki/File:Plan_von_Munchen%2C_1844._Aus_der_Geographischen_Graviranstalt_des_Bibliograph._Instituts_zu_Hildburghsn.%2C_Amsterdam_%28IA_dr_plan-von-munchen-1844-aus-der-geographischen-graviranstalt-des-bibliograp-00684021%29.jpg",
     note: "Sheet 47. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Munich", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Munich", "Europe"], kind: ["Town plan"] },
+    corners: [[11.545438, 48.15201], [11.611774, 48.151929], [11.612063, 48.117443], [11.545727, 48.117524]],
+    edge: [[95, 93], [835, 91], [836, 730], [635, 730], [635, 787], [255, 789], [255, 690], [95, 690]]
   },
   {
     title: "Munich",
@@ -300,7 +316,9 @@ window.MAPS = [
     width: 2048, height: 1680,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b11_s0873a.jpg",
     note: "",
-    tags: { place: ["Munich", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Munich", "Europe"], kind: ["Town plan"] },
+    corners: [[11.53963, 48.155988], [11.609408, 48.15603], [11.609164, 48.117824], [11.539387, 48.117782]],
+    edge: [[24, 28], [977, 28], [977, 850], [800, 850], [800, 961], [24, 961]]
   },
   {
     title: "Munich",
@@ -311,7 +329,9 @@ window.MAPS = [
     width: 3382, height: 2734,
     source: "https://commons.wikimedia.org/wiki/File:Stadtplan_M%C3%BCnchen_aus_Meyers_Konversationslexikon_1893.jpg",
     note: "",
-    tags: { place: ["Munich", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Munich", "Europe"], kind: ["Town plan"] },
+    corners: [[11.539584, 48.155903], [11.609995, 48.156165], [11.609822, 48.118122], [11.539411, 48.11786]],
+    edge: [[26, 31], [971, 31], [971, 855], [793, 855], [793, 965], [26, 965]]
   },
   {
     title: "Bremen",
@@ -348,7 +368,9 @@ window.MAPS = [
     width: 2048, height: 1648,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b3_s0366a.jpg",
     note: "",
-    tags: { place: ["Brunswick", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Brunswick", "Europe"], kind: ["Town plan"] },
+    corners: [[10.491072, 52.276399], [10.552077, 52.276718], [10.553379, 52.246594], [10.492374, 52.246274]],
+    edge: [[141, 52], [867, 52], [867, 730], [141, 730]]
   },
   {
     title: "Brunswick",
@@ -359,7 +381,9 @@ window.MAPS = [
     width: 2179, height: 3371,
     source: "https://commons.wikimedia.org/wiki/File:Braunschweig_Meyers-1905_Wm03360a.jpg",
     note: "",
-    tags: { place: ["Brunswick", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Brunswick", "Europe"], kind: ["Town plan"] },
+    corners: [[10.500187, 52.280669], [10.542098, 52.28165], [10.544445, 52.242017], [10.502534, 52.241035]],
+    edge: [[42, 22], [968, 22], [968, 859], [636, 859], [636, 981], [42, 981]]
   },
   {
     title: "Leipzig",
@@ -397,7 +421,9 @@ window.MAPS = [
     crop: [115, 156, 846, 811],
     source: "https://commons.wikimedia.org/wiki/File:Plan_von_Mainz%2C_1849._%28Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-mainz-1849-aus-der-geographischen-graviranstalt-des-bibliograph-00684025%29.jpg",
     note: "Sheet 123. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Mainz", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Mainz", "Europe"], kind: ["Town plan"] },
+    corners: [[8.253539, 49.967611], [8.224545, 50.012658], [8.275667, 50.027655], [8.304661, 49.982622]],
+    edge: [[347, 159], [614, 157], [615, 334], [679, 334], [679, 534], [839, 534], [841, 797], [125, 810], [124, 541], [284, 541], [284, 338], [347, 338]]
   },
   {
     title: "Mainz",
@@ -408,7 +434,9 @@ window.MAPS = [
     width: 3167, height: 2579,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b11_s0120a.jpg",
     note: "",
-    tags: { place: ["Mainz", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Mainz", "Europe"], kind: ["Town plan"] },
+    corners: [[8.264187, 49.987154], [8.248883, 50.010568], [8.278114, 50.018121], [8.293418, 49.994711]],
+    edge: [[29, 52], [973, 52], [973, 736], [29, 736]]
   },
   {
     title: "Mainz and Kastel",
@@ -419,7 +447,9 @@ window.MAPS = [
     width: 3503, height: 2240,
     source: "https://commons.wikimedia.org/wiki/File:Mainz_und_Kastel_Zeno6.Aufl_Wm13132a.jpg",
     note: "",
-    tags: { place: ["Mainz", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Mainz", "Europe"], kind: ["Town plan"] },
+    corners: [[8.265867, 49.97569], [8.219887, 50.016264], [8.260256, 50.035944], [8.306236, 49.995387]],
+    edge: [[254, 38], [887, 38], [887, 942], [44, 942], [44, 169], [254, 169]]
   },
   {
     title: "Stuttgart",
@@ -430,7 +460,9 @@ window.MAPS = [
     width: 6437, height: 4940,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b15_s0408a.jpg",
     note: "",
-    tags: { place: ["Stuttgart", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Stuttgart", "Europe"], kind: ["Town plan"] },
+    corners: [[9.138467, 48.776344], [9.192646, 48.794612], [9.215284, 48.768223], [9.161106, 48.749946]],
+    edge: [[136, 49], [861, 49], [861, 711], [742, 711], [742, 755], [136, 755]]
   },
   {
     title: "Stuttgart",
@@ -441,7 +473,9 @@ window.MAPS = [
     width: 6981, height: 3460,
     source: "https://commons.wikimedia.org/wiki/File:Stuttgart,_Stadtplan,_1909.jpg",
     note: "",
-    tags: { place: ["Stuttgart", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Stuttgart", "Europe"], kind: ["Town plan"] },
+    corners: [[9.125055, 48.772913], [9.219965, 48.822326], [9.257063, 48.79082], [9.162153, 48.741375]],
+    edge: [[9, 25], [993, 25], [993, 624], [731, 624], [731, 818], [599, 818], [599, 990], [328, 990], [328, 845], [277, 806], [243, 702], [9, 702]]
   },
   {
     title: "Wiesbaden and its surroundings",
@@ -452,7 +486,9 @@ window.MAPS = [
     width: 2228, height: 3668,
     source: "https://commons.wikimedia.org/wiki/File:Wiesbaden_MKL_Bd._16_1890_(128536037).jpg",
     note: "",
-    tags: { place: ["Wiesbaden", "Europe"], kind: ["Town plan", "Regional map"] }
+    tags: { place: ["Wiesbaden", "Europe"], kind: ["Town plan", "Regional map"] },
+    corners: [[8.229272, 50.091155], [8.249786, 50.092117], [8.252595, 50.069802], [8.232082, 50.06884]],
+    edge: [[44, 52], [797, 52], [797, 89], [983, 89], [983, 699], [44, 699]]
   },
   {
     title: "Wiesbaden",
@@ -463,7 +499,9 @@ window.MAPS = [
     width: 3473, height: 4223,
     source: "https://commons.wikimedia.org/wiki/File:Wiesbaden_Zeno6.Aufl.-Wm20614a.jpg",
     note: "",
-    tags: { place: ["Wiesbaden", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Wiesbaden", "Europe"], kind: ["Town plan"] },
+    corners: [[8.216119, 50.100142], [8.261708, 50.099897], [8.260767, 50.063835], [8.215178, 50.06408]],
+    edge: [[24, 19], [801, 19], [801, 92], [977, 92], [977, 966], [24, 966]]
   },
   {
     title: "Wilhelmshaven",
@@ -474,7 +512,9 @@ window.MAPS = [
     width: 2006, height: 1450,
     source: "https://commons.wikimedia.org/wiki/File:Wilhelmshaven_MKL_Bd._16_1890_(128536066).jpg",
     note: "",
-    tags: { place: ["Wilhelmshaven", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Wilhelmshaven", "Europe"], kind: ["Town plan"] },
+    corners: [[8.100302, 53.532412], [8.172288, 53.532781], [8.17362, 53.502322], [8.101634, 53.501953]],
+    edge: [[9, 13], [994, 13], [994, 750], [783, 750], [783, 988], [228, 988], [228, 853], [9, 853]]
   },
   {
     title: "Wilhelmshaven",
@@ -485,7 +525,9 @@ window.MAPS = [
     width: 3547, height: 2146,
     source: "https://commons.wikimedia.org/wiki/File:Wilhelmshaven_Wm20644a.jpg",
     note: "",
-    tags: { place: ["Wilhelmshaven", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Wilhelmshaven", "Europe"], kind: ["Town plan"] },
+    corners: [[8.09804, 53.53172], [8.163298, 53.531928], [8.164281, 53.508299], [8.099023, 53.50809]],
+    edge: [[37, 31], [968, 31], [968, 971], [215, 971], [215, 830], [37, 830]]
   },
   {
     title: "Breslau, now Wrocław",
@@ -496,7 +538,9 @@ window.MAPS = [
     width: 2048, height: 1653,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b3_s0403a.jpg",
     note: "",
-    tags: { place: ["Wrocław", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Wrocław", "Europe"], kind: ["Town plan"] },
+    corners: [[17.00791, 51.131079], [17.075889, 51.11545], [17.057409, 51.080691], [16.98943, 51.096332]],
+    edge: [[139, 45], [869, 48], [865, 734], [135, 734]]
   },
   {
     title: "Breslau, now Wrocław",
@@ -507,7 +551,9 @@ window.MAPS = [
     width: 4435, height: 3539,
     source: "https://commons.wikimedia.org/wiki/File:Breslau_Meyers6-Wm03394a.jpg",
     note: "",
-    tags: { place: ["Wrocław", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Wrocław", "Europe"], kind: ["Town plan"] },
+    corners: [[17.007436, 51.13463], [17.08541, 51.125123], [17.074027, 51.085617], [16.996054, 51.095132]],
+    edge: [[23, 25], [849, 25], [849, 110], [974, 110], [974, 963], [23, 963]]
   },
   {
     title: "Frankfurt",
@@ -519,7 +565,9 @@ window.MAPS = [
     crop: [79, 54, 876, 907],
     source: "https://commons.wikimedia.org/wiki/File:Frankfurt_am_Mayn%2C_1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_frankfurt-am-mayn-1845-aus-der-geographischen-graviranstalt-des-bibliogra-00684024%29.jpg",
     note: "Sheet 62. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Frankfurt", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Frankfurt", "Europe"], kind: ["Town plan"] },
+    corners: [[8.66145, 50.122946], [8.706859, 50.12143], [8.705348, 50.098699], [8.65994, 50.100216]],
+    edge: [[330, 91], [849, 91], [848, 766], [245, 766], [222, 640], [110, 640], [110, 248], [310, 240]]
   },
   {
     title: "Potsdam",
@@ -531,7 +579,9 @@ window.MAPS = [
     crop: [113, 167, 804, 817],
     source: "https://commons.wikimedia.org/wiki/File:Potsdam._In_Stahl_gest._v._J._Zipter._Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_potsdam-in-stahl-gest-v-j-zipter-stich-druck-und-verlag-des-geographi-00684038%29.jpg",
     note: "Sheet 122. The sheet has no date; the ones numbered around it are from 1848 and 1849. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Potsdam", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Potsdam", "Europe"], kind: ["Town plan"] },
+    corners: [[12.991321, 52.421567], [13.110597, 52.425496], [13.119054, 52.365839], [12.999778, 52.361904]],
+    edge: [[138, 203], [778, 203], [779, 660], [141, 661]]
   },
   {
     title: "Aachen",
@@ -543,7 +593,9 @@ window.MAPS = [
     crop: [143, 163, 814, 810],
     source: "https://commons.wikimedia.org/wiki/File:Aachen._%28Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_1860%29_%28IA_dr_aachen-stich-druck-und-verlag-des-geographischen-anstalt-des-bibliograph-00684042%29.jpg",
     note: "Sheet 125. The sheet has no date; the ones numbered around it are from 1849. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Aachen", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Aachen", "Europe"], kind: ["Town plan"] },
+    corners: [[6.038181, 50.811386], [6.14864, 50.802878], [6.136473, 50.74753], [6.026013, 50.756047]],
+    edge: [[346, 363], [617, 362], [618, 762], [347, 763]]
   },
   {
     title: "Strasbourg",
@@ -554,7 +606,9 @@ window.MAPS = [
     width: 2634, height: 1760,
     source: "https://commons.wikimedia.org/wiki/File:Carte_Strasbourg_Meyers_Konversationslexikon_1888.jpeg",
     note: "",
-    tags: { place: ["Strasbourg", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Strasbourg", "Europe"], kind: ["Town plan"] },
+    corners: [[7.734893, 48.597654], [7.784514, 48.585903], [7.772183, 48.564716], [7.722562, 48.576472]],
+    edge: [[211, 76], [947, 76], [947, 598], [700, 598], [700, 943], [54, 943], [54, 141], [211, 141]]
   },
   {
     title: "Amsterdam",
@@ -566,7 +620,9 @@ window.MAPS = [
     crop: [75, 46, 870, 938],
     source: "https://commons.wikimedia.org/wiki/File:Plan_von_Amsterdam%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-amsterdam-1844-verlag-des-bibliographischen-instituts-zu-hildbur-00684058%29.jpg",
     note: "Sheet 35. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Amsterdam", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Amsterdam", "Europe"], kind: ["Town plan"] },
+    corners: [[4.883846, 52.399487], [4.950886, 52.371893], [4.914192, 52.339459], [4.847152, 52.367074]],
+    edge: [[101, 80], [255, 80], [255, 202], [541, 202], [541, 80], [846, 80], [846, 852], [102, 852]]
   },
   {
     title: "Amsterdam and its surroundings",
@@ -577,7 +633,9 @@ window.MAPS = [
     width: 2007, height: 1289,
     source: "https://commons.wikimedia.org/wiki/File:Amsterdam_MKL_Bd._1_1890_(133266768).jpg",
     note: "",
-    tags: { place: ["Amsterdam", "Europe"], kind: ["Town plan", "Regional map"] }
+    tags: { place: ["Amsterdam", "Europe"], kind: ["Town plan", "Regional map"] },
+    corners: [[4.845551, 52.40054], [4.989714, 52.407323], [4.9971, 52.350359], [4.852937, 52.343567]],
+    edge: [[9, 13], [693, 13], [693, 260], [991, 260], [991, 987], [9, 987]]
   },
   {
     title: "Amsterdam",
@@ -588,7 +646,9 @@ window.MAPS = [
     width: 3359, height: 2094,
     source: "https://commons.wikimedia.org/wiki/File:Amsterdam_kaart_Meyers_Gro%C3%9Fes_Konversations-Lexikon_1905.jpg",
     note: "",
-    tags: { place: ["Amsterdam", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Amsterdam", "Europe"], kind: ["Town plan"] },
+    corners: [[4.849781, 52.39726], [4.976012, 52.396469], [4.974711, 52.348259], [4.84848, 52.349051]],
+    edge: [[22, 33], [793, 33], [793, 195], [979, 195], [979, 966], [22, 966]]
   },
   {
     title: "Brussels",
@@ -600,7 +660,9 @@ window.MAPS = [
     crop: [69, 44, 869, 944],
     source: "https://commons.wikimedia.org/wiki/File:Brussel%2C_Bruxelles._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_brussel-bruxelles-aus-der-geographischen-graviranstalt-des-bibliographisc-00684059%29.jpg",
     note: "Sheet 109. The sheet has no date; the ones numbered around it are from 1847. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Brussels", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Brussels", "Europe"], kind: ["Town plan"] },
+    corners: [[4.324874, 50.833002], [4.34161, 50.866112], [4.381582, 50.857778], [4.364846, 50.824662]],
+    edge: [[325, 76], [848, 76], [847, 872], [265, 872], [262, 690], [172, 671], [96, 671], [96, 235], [268, 230]]
   },
   {
     title: "Antwerp",
@@ -612,7 +674,9 @@ window.MAPS = [
     crop: [125, 100, 839, 831],
     source: "https://commons.wikimedia.org/wiki/File:Antwerpen._Plan_topographique_d%27Anvers%2C_1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_antwerpen-plan-topographique-danvers-1845-aus-der-geographischen-gravir-00684060%29.jpg",
     note: "Sheet 77. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Antwerp", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Antwerp", "Europe"], kind: ["Town plan"] },
+    corners: [[4.361032, 51.201828], [4.389836, 51.251204], [4.448753, 51.237578], [4.419948, 51.188188]],
+    edge: [[144, 125], [372, 125], [372, 190], [616, 190], [616, 125], [820, 125], [820, 472], [770, 473], [736, 510], [736, 806], [236, 807], [236, 690], [144, 690]]
   },
   {
     title: "Genoa",
@@ -623,7 +687,9 @@ window.MAPS = [
     width: 2048, height: 1619,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b7_s0117a.jpg",
     note: "",
-    tags: { place: ["Genoa", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Genoa", "Europe"], kind: ["Town plan"] },
+    corners: [[8.901259, 44.419908], [8.948658, 44.421683], [8.950817, 44.393949], [8.903418, 44.392174]],
+    edge: [[25, 27], [885, 27], [885, 135], [978, 135], [978, 955], [407, 955], [407, 759], [147, 759], [147, 698], [25, 698]]
   },
   {
     title: "Genoa",
@@ -634,7 +700,9 @@ window.MAPS = [
     width: 3307, height: 2539,
     source: "https://commons.wikimedia.org/wiki/File:1894_Genoa_map_from_Meyers_5th_ed.jpg",
     note: "",
-    tags: { place: ["Genoa", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Genoa", "Europe"], kind: ["Town plan"] },
+    corners: [[8.901256, 44.41939], [8.949709, 44.421729], [8.952508, 44.394657], [8.904055, 44.392317]],
+    edge: [[23, 22], [854, 36], [854, 139], [946, 139], [943, 970], [387, 967], [387, 770], [137, 767], [137, 684], [20, 682]]
   },
   {
     title: "Rome",
@@ -645,7 +713,9 @@ window.MAPS = [
     width: 2048, height: 1657,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b13_s0903a.jpg",
     note: "",
-    tags: { place: ["Rome", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Rome", "Europe"], kind: ["Town plan"] },
+    corners: [[12.440462, 41.907599], [12.513035, 41.919924], [12.527148, 41.875675], [12.454575, 41.863341]],
+    edge: [[24, 29], [979, 29], [979, 960], [200, 960], [200, 825], [24, 825]]
   },
   {
     title: "Naples",
@@ -657,7 +727,9 @@ window.MAPS = [
     crop: [99, 38, 874, 934],
     source: "https://commons.wikimedia.org/wiki/File:Neapel%2C_Napoli%2C_1845._%28with_view%29_Castello_nuovo%2C_Castello_St._Elmo._%28with_view%29_Aus_der_Geographischen_Graviranstalt_des_%28IA_dr_neapel-napoli-1845-with-view-castello-nuovo-castello-st-elmo-with-00684012%29.jpg",
     note: "Sheet 56. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Naples", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Naples", "Europe"], kind: ["Town plan"] },
+    corners: [[14.197864, 40.875027], [14.303552, 40.872901], [14.301493, 40.813903], [14.195804, 40.816031]],
+    edge: [[127, 76], [846, 76], [846, 536], [670, 536], [670, 640], [560, 640], [540, 740], [540, 830], [480, 830], [470, 760], [250, 760], [240, 822], [128, 822]]
   },
   {
     title: "Lisbon",
@@ -669,7 +741,9 @@ window.MAPS = [
     crop: [80, 49, 881, 916],
     source: "https://commons.wikimedia.org/wiki/File:Lissabon%2C_Lisboa%2C_1844._%28with_view%29_Lissabon_von_der_Quinta_da_Torrinha-Val_de_Pereiro._%28with%29_Umgebunge_von_Lissabon._Aus_der_%28IA_dr_lissabon-lisboa-1844-with-view-lissabon-von-der-quinta-da-torrinha-val-00674081%29.jpg",
     note: "Sheet 45. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Lisbon", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Lisbon", "Europe"], kind: ["Town plan"] },
+    corners: [[-9.18817, 38.738844], [-9.103829, 38.740826], [-9.102784, 38.689851], [-9.187124, 38.687868]],
+    edge: [[160, 91], [601, 91], [601, 271], [850, 271], [850, 580], [735, 580], [700, 720], [113, 720], [113, 322], [158, 322]]
   },
   {
     title: "Madrid",
@@ -681,7 +755,9 @@ window.MAPS = [
     crop: [69, 61, 854, 916],
     source: "https://commons.wikimedia.org/wiki/File:Plan_von_Madrid%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-madrid-1844-verlag-des-bibliographischen-instituts-zu-hildburgha-00684002%29.jpg",
     note: "Sheet 33. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Madrid", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Madrid", "Europe"], kind: ["Town plan"] },
+    corners: [[-3.73235, 40.437494], [-3.659691, 40.431791], [-3.664806, 40.390288], [-3.737464, 40.395995]],
+    edge: [[97, 103], [620, 102], [620, 250], [825, 250], [826, 838], [165, 838], [165, 760], [98, 760]]
   },
   {
     title: "Lyon",
@@ -692,7 +768,9 @@ window.MAPS = [
     width: 2460, height: 1675,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b11_s0010a.jpg",
     note: "",
-    tags: { place: ["Lyon", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Lyon", "Europe"], kind: ["Town plan"] },
+    corners: [[4.803531, 45.779148], [4.870359, 45.775995], [4.867238, 45.744396], [4.800411, 45.74755]],
+    edge: [[30, 42], [831, 42], [831, 158], [967, 158], [967, 952], [30, 960]]
   },
   {
     title: "Paris",
@@ -704,7 +782,9 @@ window.MAPS = [
     crop: [41, 40, 915, 925],
     source: "https://commons.wikimedia.org/wiki/File:Westliche_Halfte_von_Paris_..._Ostliche_Halfte_von_Paris._Enthaltend_die_Quartiere._Verlag_vom_Bibliographischen_Instituts._%28IA_dr_westliche-halfte-von-paris-ostliche-halfte-von-paris-enthaltend-die-qu-00684004%29.jpg",
     note: "Sheets 14 and 15, joined. The sheets have no date; the ones numbered around them are from 1844. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Paris", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Paris", "Europe"], kind: ["Town plan"] },
+    corners: [[2.278463, 48.888909], [2.416643, 48.890043], [2.416545, 48.82235], [2.278364, 48.821215]],
+    edge: [[64, 70], [725, 70], [725, 212], [894, 212], [894, 835], [785, 872], [740, 835], [212, 835], [212, 660], [64, 660]]
   },
   {
     title: "Paris, inner city",
@@ -715,7 +795,9 @@ window.MAPS = [
     width: 2048, height: 1641,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b12_s0719b.jpg",
     note: "",
-    tags: { place: ["Paris", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Paris", "Europe"], kind: ["Town plan"] },
+    corners: [[2.28809, 48.88255], [2.371718, 48.882496], [2.371627, 48.838737], [2.287999, 48.838791]],
+    edge: [[24, 28], [978, 28], [978, 960], [196, 960], [196, 857], [24, 857]]
   },
   {
     title: "London",
@@ -727,7 +809,9 @@ window.MAPS = [
     crop: [48, 35, 949, 900],
     source: "https://commons.wikimedia.org/wiki/File:London%2C_1845%2C_nach_den_besten_Materialien_entworfen._%28Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_london-1845-nach-den-besten-materialien-entworfen-verlag-des-bibliograp-00684009%29.jpg",
     note: "Sheets 63 and 64, joined. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["London", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["London", "Europe"], kind: ["Town plan"] },
+    corners: [[-0.213682, 51.555215], [0.027594, 51.555244], [0.028578, 51.457768], [-0.212698, 51.457739]],
+    edge: [[66, 58], [820, 65], [820, 215], [930, 260], [930, 800], [66, 800]]
   },
   {
     title: "London",
@@ -738,7 +822,9 @@ window.MAPS = [
     width: 2048, height: 1594,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b10_s0896a.jpg",
     note: "",
-    tags: { place: ["London", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["London", "Europe"], kind: ["Town plan"] },
+    corners: [[-0.231585, 51.567026], [0.003529, 51.568307], [0.006945, 51.45569], [-0.228169, 51.454405]],
+    edge: [[143, 27], [979, 27], [979, 964], [21, 964], [21, 137], [143, 137]]
   },
   {
     title: "Edinburgh",
@@ -750,7 +836,9 @@ window.MAPS = [
     crop: [82, 57, 871, 907],
     source: "https://commons.wikimedia.org/wiki/File:Plan_von_Edinburgh%2C_1844._%28with_view%29_Edinburgh_Castle._Verlag_des_Bibliogr._Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-edinburgh-1844-with-view-edinburgh-castle-verlag-des-bibliogr-00684010%29.jpg",
     note: "Sheet 22. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Edinburgh", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Edinburgh", "Europe"], kind: ["Town plan"] },
+    corners: [[-3.230931, 55.967304], [-3.156555, 55.968822], [-3.155792, 55.93745], [-3.230168, 55.93593]],
+    edge: [[258, 85], [851, 88], [850, 840], [103, 825], [103, 435], [232, 425], [232, 180], [258, 165]]
   },
   {
     title: "Copenhagen",
@@ -762,7 +850,9 @@ window.MAPS = [
     crop: [78, 65, 875, 923],
     source: "https://commons.wikimedia.org/wiki/File:Copenhagen._Kiobenhaven%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia_%28IA_dr_copenhagen-kiobenhaven-1844-verlag-des-bibliographischen-instituts-zu-hi-00684062%29.jpg",
     note: "Sheet 28. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Copenhagen", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Copenhagen", "Europe"], kind: ["Town plan"] },
+    corners: [[12.501305, 55.672983], [12.585122, 55.730812], [12.663621, 55.694456], [12.579804, 55.636574]],
+    edge: [[98, 92], [851, 92], [851, 640], [690, 655], [690, 835], [200, 835], [150, 770], [97, 810]]
   },
   {
     title: "Copenhagen",
@@ -773,7 +863,9 @@ window.MAPS = [
     width: 2048, height: 1666,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b10_s0060a.jpg",
     note: "",
-    tags: { place: ["Copenhagen", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Copenhagen", "Europe"], kind: ["Town plan"] },
+    corners: [[12.52272, 55.706393], [12.615554, 55.704165], [12.616376, 55.664259], [12.523542, 55.666489]],
+    edge: [[231, 48], [980, 48], [980, 905], [812, 905], [812, 957], [21, 957], [21, 490], [231, 490]]
   },
   {
     title: "Stockholm",
@@ -785,7 +877,9 @@ window.MAPS = [
     crop: [71, 39, 889, 943],
     source: "https://commons.wikimedia.org/wiki/File:Plan_von_Stockholm%2C_1844._Verlag_des_Bibliograph._Instituts_zu_Hildburghsn.%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-stockholm-1844-verlag-des-bibliograph-instituts-zu-hildburghsn-00694004%29.jpg",
     note: "Sheet 40. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Stockholm", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Stockholm", "Europe"], kind: ["Town plan"] },
+    corners: [[18.007282, 59.349094], [18.152252, 59.351672], [18.149002, 59.298245], [18.004031, 59.295663]],
+    edge: [[100, 75], [640, 75], [640, 225], [800, 225], [800, 280], [862, 290], [862, 850], [700, 850], [700, 908], [452, 908], [452, 820], [98, 820]]
   },
   {
     title: "Stockholm",
@@ -796,7 +890,9 @@ window.MAPS = [
     width: 3553, height: 2370,
     source: "https://commons.wikimedia.org/wiki/File:Stockholm_MKL_Bd._15_1890_(128661190).jpg",
     note: "",
-    tags: { place: ["Stockholm", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Stockholm", "Europe"], kind: ["Town plan"] },
+    corners: [[18.036196, 59.342777], [18.11433, 59.342498], [18.115084, 59.31622], [18.03695, 59.316499]],
+    edge: [[31, 45], [655, 45], [655, 150], [845, 150], [845, 970], [31, 970]]
   },
   {
     title: "St Petersburg",
@@ -808,7 +904,9 @@ window.MAPS = [
     crop: [24, 45, 904, 949],
     source: "https://commons.wikimedia.org/wiki/File:Plan_von_St._Petersburg%2C_Sanktpeterburga%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-st-petersburg-sanktpeterburga-1844-verlag-des-bibliographische-00694007%29.jpg",
     note: "Sheet 8. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["St Petersburg", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["St Petersburg", "Europe"], kind: ["Town plan"] },
+    corners: [[30.155256, 59.998167], [30.507022, 59.997212], [30.50235, 59.875082], [30.150584, 59.87604]],
+    edge: [[128, 73], [615, 73], [615, 250], [800, 250], [800, 835], [660, 835], [660, 878], [317, 878], [317, 838], [128, 838]]
   },
   {
     title: "St Petersburg",
@@ -819,7 +917,9 @@ window.MAPS = [
     width: 4133, height: 3459,
     source: "https://commons.wikimedia.org/wiki/File:St._Petersburg_MKL_Bd._14_1890_(128624149).jpg",
     note: "",
-    tags: { place: ["St Petersburg", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["St Petersburg", "Europe"], kind: ["Town plan"] },
+    corners: [[30.20258, 59.9905], [30.437772, 59.989594], [30.438173, 59.891902], [30.202981, 59.892811]],
+    edge: [[14, 19], [600, 19], [600, 190], [880, 190], [880, 340], [985, 340], [985, 920], [840, 940], [840, 977], [14, 977]]
   },
   {
     title: "Budapest",
@@ -830,7 +930,9 @@ window.MAPS = [
     width: 1661, height: 2048,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b3_s0587a.jpg",
     note: "",
-    tags: { place: ["Budapest", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Budapest", "Europe"], kind: ["Town plan"] },
+    corners: [[19.017415, 47.552252], [19.129714, 47.5528], [19.129838, 47.45703], [19.017539, 47.45648]],
+    edge: [[30, 24], [549, 24], [549, 238], [585, 268], [967, 268], [967, 860], [765, 860], [765, 967], [30, 967]]
   },
   {
     title: "Constantinople, now Istanbul",
@@ -841,7 +943,9 @@ window.MAPS = [
     width: 2048, height: 1266,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b10_s0028a.jpg",
     note: "",
-    tags: { place: ["Istanbul", "Europe"], kind: ["Town plan"] }
+    tags: { place: ["Istanbul", "Europe"], kind: ["Town plan"] },
+    corners: [[28.915689, 41.043863], [29.028828, 41.047042], [29.030846, 40.993366], [28.917708, 40.990184]],
+    edge: [[18, 22], [984, 22], [984, 960], [862, 960], [862, 802], [695, 802], [695, 842], [503, 842], [503, 962], [18, 962]]
   },
   {
     title: "New York",
@@ -853,7 +957,9 @@ window.MAPS = [
     crop: [107, 102, 874, 834],
     source: "https://commons.wikimedia.org/wiki/File:Plan_von_New-York%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-new-york-1844-verlag-des-bibliographischen-instituts-zu-hildburg-00694061%29.jpg",
     note: "Sheet 27. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["New York", "North America"], kind: ["Town plan"] }
+    tags: { place: ["New York", "North America"], kind: ["Town plan"] },
+    corners: [[-74.029652, 40.758042], [-73.949866, 40.757051], [-73.952247, 40.677675], [-74.032033, 40.678667]],
+    edge: [[198, 108], [750, 108], [750, 447], [867, 447], [867, 765], [690, 765], [690, 825], [395, 825], [395, 730], [198, 730]]
   },
   {
     title: "New York and its surroundings",
@@ -864,7 +970,9 @@ window.MAPS = [
     width: 1638, height: 2048,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b12_s0121a.jpg",
     note: "",
-    tags: { place: ["New York", "North America"], kind: ["Town plan", "Regional map"] }
+    tags: { place: ["New York", "North America"], kind: ["Town plan", "Regional map"] },
+    corners: [[-74.282426, 40.876787], [-73.802109, 40.87672], [-73.802109, 40.399928], [-74.282426, 40.399995]],
+    edge: [[243, 27], [968, 27], [968, 688], [650, 688], [650, 965], [35, 965], [35, 108], [243, 108]]
   },
   {
     title: "Philadelphia",
@@ -876,7 +984,9 @@ window.MAPS = [
     crop: [110, 113, 886, 840],
     source: "https://commons.wikimedia.org/wiki/File:Philadelphia._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_philadelphia-aus-der-geographischen-graviranstalt-des-bibliographischen-in-00694064%29.jpg",
     note: "Sheet 106. The sheet has no date; the ones numbered around it are from 1846 and 1847. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Philadelphia", "North America"], kind: ["Town plan"] }
+    tags: { place: ["Philadelphia", "North America"], kind: ["Town plan"] },
+    corners: [[-75.188524, 39.993931], [-75.109053, 39.98397], [-75.126596, 39.903372], [-75.206068, 39.913344]],
+    edge: [[115, 118], [885, 118], [885, 250], [815, 262], [815, 832], [272, 832], [272, 742], [118, 742]]
   },
   {
     title: "Washington",
@@ -888,6 +998,8 @@ window.MAPS = [
     crop: [134, 105, 867, 874],
     source: "https://commons.wikimedia.org/wiki/File:Plan_von_Washington._1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-washington-1845-aus-der-geographischen-graviranstalt-des-bibliog-00704001%29.jpg",
     note: "Sheet 61. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
-    tags: { place: ["Washington", "North America"], kind: ["Town plan"] }
+    tags: { place: ["Washington", "North America"], kind: ["Town plan"] },
+    corners: [[-77.092316, 38.930258], [-76.95227, 38.93103], [-76.951237, 38.84939], [-77.091283, 38.848618]],
+    edge: [[142, 108], [500, 108], [500, 185], [672, 185], [672, 300], [862, 300], [862, 765], [640, 765], [640, 865], [350, 865], [345, 510], [142, 510]]
   }
 ];
