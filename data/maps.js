@@ -34,7 +34,7 @@ window.MAPS = [
     source: "https://commons.wikimedia.org/wiki/File:Plan_of_the_Town_of_Singapore_(1822)_by_Lieutenant_Philip_Jackson_original.jpg",
     note: "",
     tags: { place: ["Singapore", "Southeast Asia"], kind: ["Town plan"] },
-    corners: [[103.843521, 1.273215], [103.843619, 1.313031], [103.867933, 1.312971], [103.867836, 1.273155]],
+    corners: [[103.839245, 1.274667], [103.846328, 1.31587], [103.871456, 1.311551], [103.864393, 1.270359]],
     edge: [[30, 55], [965, 38], [975, 945], [30, 945]]
   },
   {
@@ -47,7 +47,7 @@ window.MAPS = [
     source: "https://commons.wikimedia.org/wiki/File:Plan_of_the_British_settlement_of_Singapore_published_1828.jpg",
     note: "",
     tags: { place: ["Singapore", "Southeast Asia"], kind: ["Town plan", "Regional map"] },
-    corners: [[103.569738, 1.564507], [104.125241, 1.551764], [104.065711, 0.705197], [103.510208, 0.717943]],
+    corners: [[103.597436, 1.567988], [104.124366, 1.536558], [104.038371, 0.734929], [103.511441, 0.766369]],
     edge: [[60, 55], [945, 53], [948, 512], [62, 512]],
     rough: true
   },
@@ -94,7 +94,7 @@ window.MAPS = [
     source: "https://commons.wikimedia.org/wiki/File:1833_map_of_Vienna_by_by_the_SDUK.jpg",
     note: "",
     tags: { place: ["Vienna", "Europe"], kind: ["Town plan"] },
-    corners: [[16.35993, 48.241091], [16.426397, 48.203795], [16.378085, 48.16555], [16.311618, 48.202874]],
+    corners: [[16.36017, 48.239471], [16.423314, 48.20404], [16.377417, 48.167708], [16.314273, 48.203165]],
     edge: [[12, 12], [985, 12], [985, 590], [790, 590], [640, 850], [600, 950], [360, 985], [12, 945]]
   },
   {
