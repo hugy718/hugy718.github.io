@@ -6,6 +6,8 @@
    image   picture shown in the gallery, about 960px wide
    large   bigger picture shown when the plate is opened
    width, height   size of the picture in pixels (only the proportions matter)
+   crop    optional: the part of the picture to show, when there is more around the
+           map. Left, top, right, bottom in thousandths of the picture
    source  the page the map comes from
    note    optional: why you like it, or what to look for
    year    the period slider uses (and flipping through is sorted by) the first four-digit year written here
@@ -99,13 +101,13 @@ window.MAPS = [
   },
   {
     title: "Vienna",
-    maker: "Joseph Meyer",
+    maker: "Meyer's Hand-Atlas",
     year: "1844",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/1844_map_of_Vienna_by_Joseph_Meyer.jpg/960px-1844_map_of_Vienna_by_Joseph_Meyer.jpg",
     large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/1844_map_of_Vienna_by_Joseph_Meyer.jpg/1920px-1844_map_of_Vienna_by_Joseph_Meyer.jpg",
     width: 8243, height: 10294,
     source: "https://commons.wikimedia.org/wiki/File:1844_map_of_Vienna_by_Joseph_Meyer.jpg",
-    note: "",
+    note: "Sheet 23.",
     tags: { place: ["Vienna", "Europe"], kind: ["Town plan"] },
     corners: [[16.37356, 48.252833], [16.441708, 48.214761], [16.370322, 48.158015], [16.302174, 48.196129]],
     edge: [[222, 185], [945, 185], [945, 590], [770, 600], [735, 720], [690, 770], [660, 870], [330, 870], [280, 800], [200, 700], [55, 680], [55, 305], [222, 305]]
@@ -122,6 +124,18 @@ window.MAPS = [
     tags: { place: ["Vienna", "Europe"], kind: ["Town plan"] },
     corners: [[16.331511, 48.231651], [16.395453, 48.232586], [16.397228, 48.17874], [16.333285, 48.177804]],
     edge: [[250, 58], [940, 50], [940, 920], [70, 920], [65, 198], [250, 198]]
+  },
+  {
+    title: "Berlin",
+    maker: "Meyer's Hand-Atlas",
+    year: "about 1849",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Berlin._%28with%29_Berlin_und_Umgegend._Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_berlin-with-berlin-und-umgegend-stich-druck-und-verlag-des-geographisc-00684037%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Berlin._%28with%29_Berlin_und_Umgegend._Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_berlin-with-berlin-und-umgegend-stich-druck-und-verlag-des-geographisc-00684037%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [143, 160, 822, 798],
+    source: "https://commons.wikimedia.org/wiki/File:Berlin._%28with%29_Berlin_und_Umgegend._Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_berlin-with-berlin-und-umgegend-stich-druck-und-verlag-des-geographisc-00684037%29.jpg",
+    note: "Sheet 124. The sheet has no date; the ones numbered around it are from 1849. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Berlin", "Europe"], kind: ["Town plan"] }
   },
   {
     title: "Berlin",
@@ -267,6 +281,18 @@ window.MAPS = [
   },
   {
     title: "Munich",
+    maker: "Meyer's Hand-Atlas",
+    year: "1844",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Plan_von_Munchen%2C_1844._Aus_der_Geographischen_Graviranstalt_des_Bibliograph._Instituts_zu_Hildburghsn.%2C_Amsterdam_%28IA_dr_plan-von-munchen-1844-aus-der-geographischen-graviranstalt-des-bibliograp-00684021%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Plan_von_Munchen%2C_1844._Aus_der_Geographischen_Graviranstalt_des_Bibliograph._Instituts_zu_Hildburghsn.%2C_Amsterdam_%28IA_dr_plan-von-munchen-1844-aus-der-geographischen-graviranstalt-des-bibliograp-00684021%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [58, 34, 862, 925],
+    source: "https://commons.wikimedia.org/wiki/File:Plan_von_Munchen%2C_1844._Aus_der_Geographischen_Graviranstalt_des_Bibliograph._Instituts_zu_Hildburghsn.%2C_Amsterdam_%28IA_dr_plan-von-munchen-1844-aus-der-geographischen-graviranstalt-des-bibliograp-00684021%29.jpg",
+    note: "Sheet 47. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Munich", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Munich",
     maker: "Meyers Konversations-Lexikon, 4th edition",
     year: "1885–1890",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Meyers_b11_s0873a.jpg/960px-Meyers_b11_s0873a.jpg",
@@ -360,6 +386,18 @@ window.MAPS = [
     tags: { place: ["Leipzig", "Europe"], kind: ["Town plan"] },
     corners: [[12.304768, 51.388696], [12.442197, 51.38894], [12.442685, 51.281749], [12.305256, 51.281504]],
     edge: [[50, 45], [960, 45], [960, 885], [775, 885], [775, 960], [333, 960], [333, 873], [50, 873]]
+  },
+  {
+    title: "Mainz",
+    maker: "Meyer's Hand-Atlas",
+    year: "1849",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Plan_von_Mainz%2C_1849._%28Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-mainz-1849-aus-der-geographischen-graviranstalt-des-bibliograph-00684025%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Plan_von_Mainz%2C_1849._%28Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-mainz-1849-aus-der-geographischen-graviranstalt-des-bibliograph-00684025%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [115, 156, 846, 811],
+    source: "https://commons.wikimedia.org/wiki/File:Plan_von_Mainz%2C_1849._%28Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-mainz-1849-aus-der-geographischen-graviranstalt-des-bibliograph-00684025%29.jpg",
+    note: "Sheet 123. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Mainz", "Europe"], kind: ["Town plan"] }
   },
   {
     title: "Mainz",
@@ -472,6 +510,42 @@ window.MAPS = [
     tags: { place: ["Wrocław", "Europe"], kind: ["Town plan"] }
   },
   {
+    title: "Frankfurt",
+    maker: "Meyer's Hand-Atlas",
+    year: "1845",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Frankfurt_am_Mayn%2C_1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_frankfurt-am-mayn-1845-aus-der-geographischen-graviranstalt-des-bibliogra-00684024%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Frankfurt_am_Mayn%2C_1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_frankfurt-am-mayn-1845-aus-der-geographischen-graviranstalt-des-bibliogra-00684024%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [79, 54, 876, 907],
+    source: "https://commons.wikimedia.org/wiki/File:Frankfurt_am_Mayn%2C_1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_frankfurt-am-mayn-1845-aus-der-geographischen-graviranstalt-des-bibliogra-00684024%29.jpg",
+    note: "Sheet 62. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Frankfurt", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Potsdam",
+    maker: "Meyer's Hand-Atlas",
+    year: "about 1849",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Potsdam._In_Stahl_gest._v._J._Zipter._Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_potsdam-in-stahl-gest-v-j-zipter-stich-druck-und-verlag-des-geographi-00684038%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Potsdam._In_Stahl_gest._v._J._Zipter._Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_potsdam-in-stahl-gest-v-j-zipter-stich-druck-und-verlag-des-geographi-00684038%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [113, 167, 804, 817],
+    source: "https://commons.wikimedia.org/wiki/File:Potsdam._In_Stahl_gest._v._J._Zipter._Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_potsdam-in-stahl-gest-v-j-zipter-stich-druck-und-verlag-des-geographi-00684038%29.jpg",
+    note: "Sheet 122. The sheet has no date; the ones numbered around it are from 1848 and 1849. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Potsdam", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Aachen",
+    maker: "Meyer's Hand-Atlas",
+    year: "about 1849",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Aachen._%28Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_1860%29_%28IA_dr_aachen-stich-druck-und-verlag-des-geographischen-anstalt-des-bibliograph-00684042%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Aachen._%28Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_1860%29_%28IA_dr_aachen-stich-druck-und-verlag-des-geographischen-anstalt-des-bibliograph-00684042%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [143, 163, 814, 810],
+    source: "https://commons.wikimedia.org/wiki/File:Aachen._%28Stich%2C_Druck_und_Verlag_des_geographischen_Anstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_1860%29_%28IA_dr_aachen-stich-druck-und-verlag-des-geographischen-anstalt-des-bibliograph-00684042%29.jpg",
+    note: "Sheet 125. The sheet has no date; the ones numbered around it are from 1849. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Aachen", "Europe"], kind: ["Town plan"] }
+  },
+  {
     title: "Strasbourg",
     maker: "Meyers Konversations-Lexikon, 5th edition",
     year: "1897",
@@ -481,6 +555,18 @@ window.MAPS = [
     source: "https://commons.wikimedia.org/wiki/File:Carte_Strasbourg_Meyers_Konversationslexikon_1888.jpeg",
     note: "",
     tags: { place: ["Strasbourg", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Amsterdam",
+    maker: "Meyer's Hand-Atlas",
+    year: "1844",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Plan_von_Amsterdam%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-amsterdam-1844-verlag-des-bibliographischen-instituts-zu-hildbur-00684058%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Plan_von_Amsterdam%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-amsterdam-1844-verlag-des-bibliographischen-instituts-zu-hildbur-00684058%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [75, 46, 870, 938],
+    source: "https://commons.wikimedia.org/wiki/File:Plan_von_Amsterdam%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-amsterdam-1844-verlag-des-bibliographischen-instituts-zu-hildbur-00684058%29.jpg",
+    note: "Sheet 35. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Amsterdam", "Europe"], kind: ["Town plan"] }
   },
   {
     title: "Amsterdam and its surroundings",
@@ -503,6 +589,30 @@ window.MAPS = [
     source: "https://commons.wikimedia.org/wiki/File:Amsterdam_kaart_Meyers_Gro%C3%9Fes_Konversations-Lexikon_1905.jpg",
     note: "",
     tags: { place: ["Amsterdam", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Brussels",
+    maker: "Meyer's Hand-Atlas",
+    year: "about 1847",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Brussel%2C_Bruxelles._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_brussel-bruxelles-aus-der-geographischen-graviranstalt-des-bibliographisc-00684059%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Brussel%2C_Bruxelles._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_brussel-bruxelles-aus-der-geographischen-graviranstalt-des-bibliographisc-00684059%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [69, 44, 869, 944],
+    source: "https://commons.wikimedia.org/wiki/File:Brussel%2C_Bruxelles._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_brussel-bruxelles-aus-der-geographischen-graviranstalt-des-bibliographisc-00684059%29.jpg",
+    note: "Sheet 109. The sheet has no date; the ones numbered around it are from 1847. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Brussels", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Antwerp",
+    maker: "Meyer's Hand-Atlas",
+    year: "1845",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Antwerpen._Plan_topographique_d%27Anvers%2C_1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_antwerpen-plan-topographique-danvers-1845-aus-der-geographischen-gravir-00684060%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Antwerpen._Plan_topographique_d%27Anvers%2C_1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_antwerpen-plan-topographique-danvers-1845-aus-der-geographischen-gravir-00684060%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [125, 100, 839, 831],
+    source: "https://commons.wikimedia.org/wiki/File:Antwerpen._Plan_topographique_d%27Anvers%2C_1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_%28IA_dr_antwerpen-plan-topographique-danvers-1845-aus-der-geographischen-gravir-00684060%29.jpg",
+    note: "Sheet 77. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Antwerp", "Europe"], kind: ["Town plan"] }
   },
   {
     title: "Genoa",
@@ -538,6 +648,42 @@ window.MAPS = [
     tags: { place: ["Rome", "Europe"], kind: ["Town plan"] }
   },
   {
+    title: "Naples",
+    maker: "Meyer's Hand-Atlas",
+    year: "1845",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Neapel%2C_Napoli%2C_1845._%28with_view%29_Castello_nuovo%2C_Castello_St._Elmo._%28with_view%29_Aus_der_Geographischen_Graviranstalt_des_%28IA_dr_neapel-napoli-1845-with-view-castello-nuovo-castello-st-elmo-with-00684012%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Neapel%2C_Napoli%2C_1845._%28with_view%29_Castello_nuovo%2C_Castello_St._Elmo._%28with_view%29_Aus_der_Geographischen_Graviranstalt_des_%28IA_dr_neapel-napoli-1845-with-view-castello-nuovo-castello-st-elmo-with-00684012%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [99, 38, 874, 934],
+    source: "https://commons.wikimedia.org/wiki/File:Neapel%2C_Napoli%2C_1845._%28with_view%29_Castello_nuovo%2C_Castello_St._Elmo._%28with_view%29_Aus_der_Geographischen_Graviranstalt_des_%28IA_dr_neapel-napoli-1845-with-view-castello-nuovo-castello-st-elmo-with-00684012%29.jpg",
+    note: "Sheet 56. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Naples", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Lisbon",
+    maker: "Meyer's Hand-Atlas",
+    year: "1844",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Lissabon%2C_Lisboa%2C_1844._%28with_view%29_Lissabon_von_der_Quinta_da_Torrinha-Val_de_Pereiro._%28with%29_Umgebunge_von_Lissabon._Aus_der_%28IA_dr_lissabon-lisboa-1844-with-view-lissabon-von-der-quinta-da-torrinha-val-00674081%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Lissabon%2C_Lisboa%2C_1844._%28with_view%29_Lissabon_von_der_Quinta_da_Torrinha-Val_de_Pereiro._%28with%29_Umgebunge_von_Lissabon._Aus_der_%28IA_dr_lissabon-lisboa-1844-with-view-lissabon-von-der-quinta-da-torrinha-val-00674081%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [80, 49, 881, 916],
+    source: "https://commons.wikimedia.org/wiki/File:Lissabon%2C_Lisboa%2C_1844._%28with_view%29_Lissabon_von_der_Quinta_da_Torrinha-Val_de_Pereiro._%28with%29_Umgebunge_von_Lissabon._Aus_der_%28IA_dr_lissabon-lisboa-1844-with-view-lissabon-von-der-quinta-da-torrinha-val-00674081%29.jpg",
+    note: "Sheet 45. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Lisbon", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Madrid",
+    maker: "Meyer's Hand-Atlas",
+    year: "1844",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Plan_von_Madrid%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-madrid-1844-verlag-des-bibliographischen-instituts-zu-hildburgha-00684002%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Plan_von_Madrid%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-madrid-1844-verlag-des-bibliographischen-instituts-zu-hildburgha-00684002%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [69, 61, 854, 916],
+    source: "https://commons.wikimedia.org/wiki/File:Plan_von_Madrid%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-madrid-1844-verlag-des-bibliographischen-instituts-zu-hildburgha-00684002%29.jpg",
+    note: "Sheet 33. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Madrid", "Europe"], kind: ["Town plan"] }
+  },
+  {
     title: "Lyon",
     maker: "Meyers Konversations-Lexikon, 4th edition",
     year: "1885–1890",
@@ -547,6 +693,18 @@ window.MAPS = [
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b11_s0010a.jpg",
     note: "",
     tags: { place: ["Lyon", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Paris",
+    maker: "Meyer's Hand-Atlas",
+    year: "about 1844",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Westliche_Halfte_von_Paris_..._Ostliche_Halfte_von_Paris._Enthaltend_die_Quartiere._Verlag_vom_Bibliographischen_Instituts._%28IA_dr_westliche-halfte-von-paris-ostliche-halfte-von-paris-enthaltend-die-qu-00684004%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Westliche_Halfte_von_Paris_..._Ostliche_Halfte_von_Paris._Enthaltend_die_Quartiere._Verlag_vom_Bibliographischen_Instituts._%28IA_dr_westliche-halfte-von-paris-ostliche-halfte-von-paris-enthaltend-die-qu-00684004%29.jpg/1920px-thumbnail.jpg",
+    width: 12361, height: 8945,
+    crop: [41, 40, 915, 925],
+    source: "https://commons.wikimedia.org/wiki/File:Westliche_Halfte_von_Paris_..._Ostliche_Halfte_von_Paris._Enthaltend_die_Quartiere._Verlag_vom_Bibliographischen_Instituts._%28IA_dr_westliche-halfte-von-paris-ostliche-halfte-von-paris-enthaltend-die-qu-00684004%29.jpg",
+    note: "Sheets 14 and 15, joined. The sheets have no date; the ones numbered around them are from 1844. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Paris", "Europe"], kind: ["Town plan"] }
   },
   {
     title: "Paris, inner city",
@@ -561,6 +719,18 @@ window.MAPS = [
   },
   {
     title: "London",
+    maker: "Meyer's Hand-Atlas",
+    year: "1845",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/London%2C_1845%2C_nach_den_besten_Materialien_entworfen._%28Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_london-1845-nach-den-besten-materialien-entworfen-verlag-des-bibliograp-00684009%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/London%2C_1845%2C_nach_den_besten_Materialien_entworfen._%28Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_london-1845-nach-den-besten-materialien-entworfen-verlag-des-bibliograp-00684009%29.jpg/1920px-thumbnail.jpg",
+    width: 13935, height: 9250,
+    crop: [48, 35, 949, 900],
+    source: "https://commons.wikimedia.org/wiki/File:London%2C_1845%2C_nach_den_besten_Materialien_entworfen._%28Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_london-1845-nach-den-besten-materialien-entworfen-verlag-des-bibliograp-00684009%29.jpg",
+    note: "Sheets 63 and 64, joined. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["London", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "London",
     maker: "Meyers Konversations-Lexikon, 4th edition",
     year: "1885–1890",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Meyers_b10_s0896a.jpg/960px-Meyers_b10_s0896a.jpg",
@@ -569,6 +739,30 @@ window.MAPS = [
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b10_s0896a.jpg",
     note: "",
     tags: { place: ["London", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Edinburgh",
+    maker: "Meyer's Hand-Atlas",
+    year: "1844",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Plan_von_Edinburgh%2C_1844._%28with_view%29_Edinburgh_Castle._Verlag_des_Bibliogr._Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-edinburgh-1844-with-view-edinburgh-castle-verlag-des-bibliogr-00684010%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Plan_von_Edinburgh%2C_1844._%28with_view%29_Edinburgh_Castle._Verlag_des_Bibliogr._Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-edinburgh-1844-with-view-edinburgh-castle-verlag-des-bibliogr-00684010%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [82, 57, 871, 907],
+    source: "https://commons.wikimedia.org/wiki/File:Plan_von_Edinburgh%2C_1844._%28with_view%29_Edinburgh_Castle._Verlag_des_Bibliogr._Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-edinburgh-1844-with-view-edinburgh-castle-verlag-des-bibliogr-00684010%29.jpg",
+    note: "Sheet 22. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Edinburgh", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Copenhagen",
+    maker: "Meyer's Hand-Atlas",
+    year: "1844",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Copenhagen._Kiobenhaven%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia_%28IA_dr_copenhagen-kiobenhaven-1844-verlag-des-bibliographischen-instituts-zu-hi-00684062%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Copenhagen._Kiobenhaven%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia_%28IA_dr_copenhagen-kiobenhaven-1844-verlag-des-bibliographischen-instituts-zu-hi-00684062%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [78, 65, 875, 923],
+    source: "https://commons.wikimedia.org/wiki/File:Copenhagen._Kiobenhaven%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia_%28IA_dr_copenhagen-kiobenhaven-1844-verlag-des-bibliographischen-instituts-zu-hi-00684062%29.jpg",
+    note: "Sheet 28. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Copenhagen", "Europe"], kind: ["Town plan"] }
   },
   {
     title: "Copenhagen",
@@ -583,6 +777,18 @@ window.MAPS = [
   },
   {
     title: "Stockholm",
+    maker: "Meyer's Hand-Atlas",
+    year: "1844",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Plan_von_Stockholm%2C_1844._Verlag_des_Bibliograph._Instituts_zu_Hildburghsn.%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-stockholm-1844-verlag-des-bibliograph-instituts-zu-hildburghsn-00694004%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Plan_von_Stockholm%2C_1844._Verlag_des_Bibliograph._Instituts_zu_Hildburghsn.%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-stockholm-1844-verlag-des-bibliograph-instituts-zu-hildburghsn-00694004%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [71, 39, 889, 943],
+    source: "https://commons.wikimedia.org/wiki/File:Plan_von_Stockholm%2C_1844._Verlag_des_Bibliograph._Instituts_zu_Hildburghsn.%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-stockholm-1844-verlag-des-bibliograph-instituts-zu-hildburghsn-00694004%29.jpg",
+    note: "Sheet 40. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Stockholm", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "Stockholm",
     maker: "Meyers Konversations-Lexikon, 4th edition",
     year: "1890",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Stockholm_MKL_Bd._15_1890_%28128661190%29.jpg/960px-Stockholm_MKL_Bd._15_1890_%28128661190%29.jpg",
@@ -591,6 +797,18 @@ window.MAPS = [
     source: "https://commons.wikimedia.org/wiki/File:Stockholm_MKL_Bd._15_1890_(128661190).jpg",
     note: "",
     tags: { place: ["Stockholm", "Europe"], kind: ["Town plan"] }
+  },
+  {
+    title: "St Petersburg",
+    maker: "Meyer's Hand-Atlas",
+    year: "1844",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Plan_von_St._Petersburg%2C_Sanktpeterburga%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-st-petersburg-sanktpeterburga-1844-verlag-des-bibliographische-00694007%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Plan_von_St._Petersburg%2C_Sanktpeterburga%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-st-petersburg-sanktpeterburga-1844-verlag-des-bibliographische-00694007%29.jpg/1920px-thumbnail.jpg",
+    width: 10713, height: 7649,
+    crop: [24, 45, 904, 949],
+    source: "https://commons.wikimedia.org/wiki/File:Plan_von_St._Petersburg%2C_Sanktpeterburga%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-st-petersburg-sanktpeterburga-1844-verlag-des-bibliographische-00694007%29.jpg",
+    note: "Sheet 8. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["St Petersburg", "Europe"], kind: ["Town plan"] }
   },
   {
     title: "St Petersburg",
@@ -626,6 +844,18 @@ window.MAPS = [
     tags: { place: ["Istanbul", "Europe"], kind: ["Town plan"] }
   },
   {
+    title: "New York",
+    maker: "Meyer's Hand-Atlas",
+    year: "1844",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Plan_von_New-York%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-new-york-1844-verlag-des-bibliographischen-instituts-zu-hildburg-00694061%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Plan_von_New-York%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-new-york-1844-verlag-des-bibliographischen-instituts-zu-hildburg-00694061%29.jpg/1920px-thumbnail.jpg",
+    width: 7575, height: 9850,
+    crop: [107, 102, 874, 834],
+    source: "https://commons.wikimedia.org/wiki/File:Plan_von_New-York%2C_1844._Verlag_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam%2C_Paris_u._Philadelphia%2C_%281860%29_%28IA_dr_plan-von-new-york-1844-verlag-des-bibliographischen-instituts-zu-hildburg-00694061%29.jpg",
+    note: "Sheet 27. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["New York", "North America"], kind: ["Town plan"] }
+  },
+  {
     title: "New York and its surroundings",
     maker: "Meyers Konversations-Lexikon, 4th edition",
     year: "1885–1890",
@@ -634,6 +864,30 @@ window.MAPS = [
     width: 1638, height: 2048,
     source: "https://commons.wikimedia.org/wiki/File:Meyers_b12_s0121a.jpg",
     note: "",
-    tags: { place: ["New York"], kind: ["Town plan", "Regional map"] }
+    tags: { place: ["New York", "North America"], kind: ["Town plan", "Regional map"] }
+  },
+  {
+    title: "Philadelphia",
+    maker: "Meyer's Hand-Atlas",
+    year: "about 1847",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Philadelphia._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_philadelphia-aus-der-geographischen-graviranstalt-des-bibliographischen-in-00694064%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Philadelphia._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_philadelphia-aus-der-geographischen-graviranstalt-des-bibliographischen-in-00694064%29.jpg/1920px-thumbnail.jpg",
+    width: 7575, height: 9850,
+    crop: [110, 113, 886, 840],
+    source: "https://commons.wikimedia.org/wiki/File:Philadelphia._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_philadelphia-aus-der-geographischen-graviranstalt-des-bibliographischen-in-00694064%29.jpg",
+    note: "Sheet 106. The sheet has no date; the ones numbered around it are from 1846 and 1847. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Philadelphia", "North America"], kind: ["Town plan"] }
+  },
+  {
+    title: "Washington",
+    maker: "Meyer's Hand-Atlas",
+    year: "1845",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Plan_von_Washington._1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-washington-1845-aus-der-geographischen-graviranstalt-des-bibliog-00704001%29.jpg/960px-thumbnail.jpg",
+    large: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Plan_von_Washington._1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-washington-1845-aus-der-geographischen-graviranstalt-des-bibliog-00704001%29.jpg/1920px-thumbnail.jpg",
+    width: 9850, height: 7575,
+    crop: [134, 105, 867, 874],
+    source: "https://commons.wikimedia.org/wiki/File:Plan_von_Washington._1845._Aus_der_Geographischen_Graviranstalt_des_Bibliographischen_Instituts_zu_Hildburghausen%2C_Amsterdam_%28IA_dr_plan-von-washington-1845-aus-der-geographischen-graviranstalt-des-bibliog-00704001%29.jpg",
+    note: "Sheet 61. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
+    tags: { place: ["Washington", "North America"], kind: ["Town plan"] }
   }
 ];
