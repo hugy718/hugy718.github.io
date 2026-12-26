@@ -986,7 +986,7 @@ window.MAPS = [
     note: "Sheet 106. The sheet has no date; the ones numbered around it are from 1846 and 1847. Scan: David Rumsey Map Collection, David Rumsey Map Center, Stanford Libraries.",
     tags: { place: ["Philadelphia", "North America"], kind: ["Town plan"] },
     corners: [[-75.188524, 39.993931], [-75.109053, 39.98397], [-75.126596, 39.903372], [-75.206068, 39.913344]],
-    edge: [[115, 118], [885, 118], [885, 250], [815, 262], [815, 832], [272, 832], [272, 742], [118, 742]]
+    edge: [[120, 122], [877, 122], [877, 250], [815, 262], [815, 830], [272, 830], [272, 742], [120, 742]]
   },
   {
     title: "Washington",
