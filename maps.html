@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Vollkorn:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#gallery">Skip to maps</a>
@@ -120,9 +120,15 @@
 const $ = id => document.getElementById(id);
 const viewer = $("viewer");
 
+// the part of a picture to show, as shares of its width and height
+const cropOf = ({ crop: [left, top, right, bottom] = [0, 0, 1000, 1000] }) =>
+  ({ left: left / 1000, top: top / 1000, wide: (right - left) / 1000, high: (bottom - top) / 1000 });
+// width over height of that part
+const shape = (map, width = map.width, height = map.height) => width * cropOf(map).wide / (height * cropOf(map).high);
+
 function open(map) {
   shown = map;
-  ratio = map.width / map.height;
+  ratio = shape(map);
   zoom = 1;
   sharpest = false;
   // the gallery picture is there at once, the larger one replaces it when it arrives
@@ -146,7 +152,7 @@ const stage = $("stage"), picture = $("viewer-image");
 let shown = null, ratio = 1, zoom = 1, x = 0, y = 0, sharpest = false;
 
 const fitWidth = () => Math.min(stage.clientWidth, stage.clientHeight * ratio);
-const mostZoom = () => Math.max(4, Math.min(shown.width, 3840) * 2 / fitWidth());
+const mostZoom = () => Math.max(4, Math.min(shown.width, 3840) * cropOf(shown).wide * 2 / fitWidth());
 
 function place() {
   if (!shown) return;
@@ -155,13 +161,16 @@ function place() {
   const hold = (at, size, room) => size <= room ? (room - size) / 2 : Math.min(0, Math.max(room - size, at));
   x = hold(x, width, stage.clientWidth);
   y = hold(y, height, stage.clientHeight);
-  picture.style.width = width + "px";
-  picture.style.height = height + "px";
-  picture.style.transform = "translate(" + x + "px, " + y + "px)";
+  // with a crop the whole picture is larger, and what lies around the map is clipped away
+  const { left, top, wide, high } = cropOf(shown), full = width / wide, tall = height / high;
+  picture.style.width = full + "px";
+  picture.style.height = tall + "px";
+  picture.style.transform = "translate(" + (x - left * full) + "px, " + (y - top * tall) + "px)";
+  picture.style.clipPath = shown.crop ? "inset(" + [top, 1 - left - wide, 1 - top - high, left].map(side => side * 100 + "%").join(" ") + ")" : "";
   stage.classList.toggle("zoomed", zoom > 1);
   $("zoom-out").setAttribute("aria-disabled", zoom <= 1);
   $("zoom-in").setAttribute("aria-disabled", zoom >= mostZoom());
-  sharpen(width * devicePixelRatio);
+  sharpen(full * devicePixelRatio);
 }
 
 // zoom so that the point (px, py) of the stage stays where it is
@@ -198,7 +207,7 @@ function sharpen(pixels) {
 
 picture.addEventListener("load", () => {
   // the real proportions, in case the list has them slightly different
-  if (zoom === 1) ratio = picture.naturalWidth / picture.naturalHeight;
+  if (shown && zoom === 1) ratio = shape(shown, picture.naturalWidth, picture.naturalHeight);
   place();
 });
 new ResizeObserver(place).observe(stage);
@@ -274,7 +283,7 @@ const plates = new Map();
 for (const map of window.MAPS) {
   const plate = document.createElement("figure");
   plate.className = "plate";
-  plate.style.setProperty("--ratio", (map.width / map.height).toFixed(3));
+  plate.style.setProperty("--ratio", shape(map).toFixed(3));
 
   const button = document.createElement("button");
   button.type = "button";
@@ -287,7 +296,13 @@ for (const map of window.MAPS) {
   image.alt = "Open " + map.title + ", " + map.year;
   image.loading = "lazy";
   image.draggable = false;
-  button.append(image);
+  if (map.crop) {
+    const { left, top, wide, high } = cropOf(map), cut = document.createElement("span");
+    cut.className = "cut";
+    Object.assign(image.style, { left: -left / wide * 100 + "%", top: -top / high * 100 + "%", width: 100 / wide + "%", height: 100 / high + "%" });
+    cut.append(image);
+    button.append(cut);
+  } else button.append(image);
 
   const caption = document.createElement("figcaption");
   const title = document.createElement("strong");
@@ -433,7 +448,7 @@ function rack() {
 function lay() {
   if (!flipping || !line.length || !gallery.clientWidth) return;
   const { tall, wide, strip, first, reach, round } = rack();
-  const half = map => Math.min(wide, tall * map.width / map.height) / 2;
+  const half = map => Math.min(wide, tall * shape(map)) / 2;
   const low = Math.floor(at), part = at - low;
   const middle = half(nth(low)) * (1 - part) + half(nth(low + 1)) * part;
 
